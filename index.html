@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zirdok Holdings — Sistema de Auditoría Integral v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060709;--s1:#0c0e14;--s2:#12151e;--s3:#181c28;--s4:#1e2330;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --gold:#c8a84b;--gold2:#e8c96a;--gold3:rgba(200,168,75,0.14);--gold4:rgba(200,168,75,0.06);
+  --red:#dc5050;--red2:rgba(220,80,80,0.14);--red3:rgba(220,80,80,0.07);
+  --green:#48c47a;--green2:rgba(72,196,122,0.13);--green3:rgba(72,196,122,0.06);
+  --amber:#d4924a;--amber2:rgba(212,146,74,0.14);--amber3:rgba(212,146,74,0.07);
+  --blue:#4a85d8;--blue2:rgba(74,133,216,0.13);--blue3:rgba(74,133,216,0.06);
+  --purple:#9060d0;--purple2:rgba(144,96,208,0.13);
+  --teal:#3ab8a8;--teal2:rgba(58,184,168,0.13);
+  --txt:#d8dde8;--txt2:#8892a4;--txt3:#4a5268;--txt4:#2e3348;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Manrope",sans-serif;min-height:100vh;overflow-x:hidden;font-size:13px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 900px 500px at 75% 15%,rgba(200,168,75,0.035) 0%,transparent 70%),radial-gradient(ellipse 500px 700px at 5% 90%,rgba(74,133,216,0.025) 0%,transparent 70%);pointer-events:none;z-index:0}
+.tb{position:fixed;top:0;left:0;right:0;z-index:300;height:50px;background:rgba(6,7,9,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);display:flex;align-items:center;padding:0 16px;gap:12px}
+.tb-logo{display:flex;align-items:center;gap:9px;padding-right:16px;border-right:1px solid var(--border)}
+.logo-sq{width:28px;height:28px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:600;color:#060709;flex-shrink:0}
+.tb-name{font-size:12px;font-weight:700;letter-spacing:0.04em;line-height:1.2}
+.tb-name small{display:block;font-size:9px;color:var(--txt3);font-weight:400;letter-spacing:0.1em;text-transform:uppercase}
+.tb-bc{flex:1;display:flex;align-items:center;gap:5px;font-family:"JetBrains Mono",monospace;font-size:10px;overflow:hidden}
+.bc-item{color:var(--txt3);cursor:pointer;white-space:nowrap;transition:color 0.15s;padding:2px 4px;border-radius:2px}
+.bc-item:hover{color:var(--gold)}.bc-item.act{color:var(--gold);font-weight:500}
+.bc-sep{color:var(--txt4);font-size:9px}
+.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.live-p{display:flex;align-items:center;gap:5px;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--green);padding:3px 8px;border:1px solid rgba(72,196,122,0.2);border-radius:2px}
+.live-d{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.tb-clk{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--txt3)}
+.btn{font-family:"Manrope",sans-serif;font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:6px 12px;border-radius:2px;cursor:pointer;border:none;transition:all 0.15s;white-space:nowrap}
+.btn-o{background:transparent;color:var(--txt2);border:1px solid var(--border2)}.btn-o:hover{color:var(--txt);border-color:var(--border3)}
+.btn-g{background:var(--gold);color:#060709}.btn-g:hover{background:var(--gold2)}
+.btn-sm{padding:4px 9px;font-size:9px}
+.btn-r{background:transparent;color:var(--red);border:1px solid rgba(220,80,80,0.3)}.btn-r:hover{background:var(--red2)}
+.sb{position:fixed;top:50px;left:0;bottom:0;z-index:200;width:200px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sb-grp{padding:14px 14px 4px;font-size:8px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--txt4)}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;border-left:2px solid transparent;font-size:11px;font-weight:500;color:var(--txt3);transition:all 0.12s;user-select:none}
+.sb-item:hover{background:var(--s2);color:var(--txt2)}.sb-item.act{color:var(--gold);border-left-color:var(--gold);background:var(--gold4)}
+.sb-ico{font-size:12px;width:15px;text-align:center;flex-shrink:0}
+.sb-badge{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:8px;padding:1px 4px;border-radius:1px;font-weight:600}
+.sb-badge.r{background:var(--red2);color:var(--red)}.sb-badge.a{background:var(--amber2);color:var(--amber)}.sb-badge.g{background:var(--green2);color:var(--green)}.sb-badge.b{background:var(--blue2);color:var(--blue)}
+.sb-foot{margin-top:auto;padding:12px 14px;border-top:1px solid var(--border)}
+.sb-foot-l{font-size:8px;color:var(--txt4);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px}
+.sb-foot-v{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold)}
+.main{margin-left:200px;margin-top:50px;padding:20px;position:relative;z-index:1;min-height:calc(100vh - 50px)}
+.screen{display:none}.screen.act{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.ph-t{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.1;letter-spacing:-.2px}
+.ph-t em{color:var(--gold);font-style:italic}
+.ph-s{font-size:10px;color:var(--txt3);margin-top:4px;letter-spacing:.04em}
+.ph-r{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:14px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-bottom:14px}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:3px;padding:16px;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.2),transparent)}
+.card.click{cursor:pointer;transition:border-color .15s,transform .15s}.card.click:hover{border-color:var(--border2);transform:translateY(-1px)}.card.click:hover .zh{opacity:1}
+.zh{position:absolute;bottom:7px;right:9px;font-size:8px;color:var(--txt3);opacity:0;transition:opacity .15s;letter-spacing:.1em;font-family:"JetBrains Mono",monospace}
+.c-lbl{font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-bottom:7px}
+.c-val{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1}
+.c-val.r{color:var(--red)}.c-val.g{color:var(--green)}.c-val.gold{color:var(--gold)}.c-val.a{color:var(--amber)}.c-val.b{color:var(--blue)}
+.c-d{font-family:"JetBrains Mono",monospace;font-size:9px;margin-top:5px;display:flex;align-items:center;gap:4px}
+.du{color:var(--green)}.dd{color:var(--red)}.df{color:var(--txt3)}
+.c-sub{font-size:9px;color:var(--txt3);margin-top:2px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh-t{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--txt2);white-space:nowrap}
+.sh-l{flex:1;height:1px;background:var(--border)}.sh-c{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt3)}
+.sh-btn{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);cursor:pointer;padding:2px 6px;border:1px solid rgba(200,168,75,.25);border-radius:1px;transition:all .15s;white-space:nowrap}
+.sh-btn:hover{background:var(--gold3)}
+table{width:100%;border-collapse:collapse}
+th{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);padding:6px 9px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{font-size:10px;color:var(--txt2);padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.015)}
+td.b{font-weight:600;color:var(--txt)}td.mono{font-family:"JetBrains Mono",monospace;font-size:9px}
+td.lnk{cursor:pointer;color:var(--gold)}td.lnk:hover{color:var(--gold2);text-decoration:underline}
+td.red{color:var(--red)}td.grn{color:var(--green)}td.amb{color:var(--amber)}
+.tw{overflow-x:auto}.tw::-webkit-scrollbar{height:3px}.tw::-webkit-scrollbar-thumb{background:var(--border2)}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:1px;white-space:nowrap}
+.badge.r{background:var(--red2);color:var(--red)}.badge.g{background:var(--green2);color:var(--green)}.badge.a{background:var(--amber2);color:var(--amber)}.badge.b{background:var(--blue2);color:var(--blue)}.badge.gold{background:var(--gold3);color:var(--gold)}.badge.p{background:var(--purple2);color:var(--purple)}.badge.t{background:var(--teal2);color:var(--teal)}
+.pr{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.pr-l{font-size:10px;color:var(--txt2);width:130px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-t{flex:1;height:3px;background:var(--s3);border-radius:2px;overflow:hidden}
+.pr-f{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(.25,1,.5,1)}
+.pr-f.gold{background:var(--gold)}.pr-f.g{background:var(--green)}.pr-f.r{background:var(--red)}.pr-f.a{background:var(--amber)}.pr-f.b{background:var(--blue)}.pr-f.t{background:var(--teal)}
+.pr-v{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt3);width:34px;text-align:right;flex-shrink:0}
+svg.ch{width:100%;overflow:visible}
+.hc{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.hci{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--txt2)}
+.hcd{width:10px;height:2px;border-radius:1px}
+.period-row{display:flex;gap:5px;margin-bottom:8px;align-items:center}
+.pb{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--border);border-radius:1px;cursor:pointer;color:var(--txt3);transition:all .15s;background:transparent}
+.pb:hover{border-color:var(--border2);color:var(--txt2)}.pb.act{border-color:var(--gold);color:var(--gold);background:var(--gold4)}
+.period-lbl{font-size:9px;color:var(--txt3);margin-left:auto;font-family:"JetBrains Mono",monospace}
+.semaforo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.sem-col{border-radius:3px;padding:10px;border:1px solid}
+.sem-col.red-col{background:var(--red3);border-color:rgba(220,80,80,.2)}
+.sem-col.amb-col{background:var(--amber3);border-color:rgba(212,146,74,.2)}
+.sem-col.grn-col{background:var(--green3);border-color:rgba(72,196,122,.2)}
+.sem-hdr{font-size:8px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.sem-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sem-dot.r{background:var(--red);box-shadow:0 0 6px var(--red)}.sem-dot.a{background:var(--amber);box-shadow:0 0 6px var(--amber)}.sem-dot.g{background:var(--green);box-shadow:0 0 6px var(--green)}
+.sem-item{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:10px}.sem-item:last-child{border-bottom:none}
+.sem-name{color:var(--txt);font-weight:600;margin-bottom:2px}.sem-meta{font-size:9px;color:var(--txt3);font-family:"JetBrains Mono",monospace}.sem-time{font-size:8px;color:var(--txt3);margin-top:2px}
+.fi{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)}.fi:last-child{border-bottom:none}
+.fi.click{cursor:pointer;border-radius:2px;padding:8px 5px;margin:0 -5px;transition:background .15s}.fi.click:hover{background:var(--s2)}
+.fi-n{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt3);width:22px;flex-shrink:0;padding-top:1px}
+.fi-b{flex:1;min-width:0}.fi-t{font-size:11px;font-weight:600;color:var(--txt);margin-bottom:2px}.fi-d{font-size:9px;color:var(--txt3);line-height:1.4}.fi-a{font-size:8px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.rr{display:flex;align-items:center;gap:9px;padding:7px 5px;border-radius:2px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.03)}.rr:last-child{border-bottom:none}.rr:hover{background:var(--s2)}
+.rr-bar{width:3px;height:28px;border-radius:1px;flex-shrink:0}.rr-bar.cr{background:var(--red)}.rr-bar.hi{background:var(--amber)}.rr-bar.md{background:var(--gold)}.rr-bar.lo{background:var(--green)}
+.rr-info{flex:1;min-width:0}.rr-n{font-size:11px;font-weight:600;color:var(--txt)}.rr-d{font-size:9px;color:var(--txt3);margin-top:1px}
+.rr-p{font-family:"JetBrains Mono",monospace;font-size:11px;flex-shrink:0}
+.fn-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03)}.fn-row:last-child{border-bottom:none}
+.fn-nm{font-size:10px;color:var(--txt2);width:88px;flex-shrink:0}
+.fn-tr{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.fn-fi{height:100%;border-radius:2px}.fn-v{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt);width:44px;text-align:right}.fn-p{font-family:"JetBrains Mono",monospace;font-size:8px;color:var(--txt3);width:30px;text-align:right}
+.status-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03)}.status-row:last-child{border-bottom:none}
+.status-ico{width:7px;height:7px;border-radius:50%;flex-shrink:0}.status-ico.r{background:var(--red);box-shadow:0 0 5px var(--red)}.status-ico.g{background:var(--green);box-shadow:0 0 5px var(--green)}.status-ico.a{background:var(--amber);box-shadow:0 0 5px var(--amber)}.status-ico.b{background:var(--blue)}
+.status-nm{font-size:10px;color:var(--txt2);flex:1}.status-val{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt3)}.status-badge{flex-shrink:0}
+.conc-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)}.conc-row:last-child{border-bottom:none}
+.conc-lbl{font-size:10px;color:var(--txt2);flex:1}
+.conc-input{background:var(--s3);border:1px solid var(--border);border-radius:2px;padding:4px 8px;color:var(--txt);font-family:"JetBrains Mono",monospace;font-size:10px;outline:none;width:110px;transition:border-color .15s}.conc-input:focus{border-color:var(--gold)}
+.conc-diff{font-family:"JetBrains Mono",monospace;font-size:10px;width:80px;text-align:right;font-weight:600}.conc-diff.ok{color:var(--green)}.conc-diff.bad{color:var(--red)}.conc-diff.warn{color:var(--amber)}
+.exec-banner{background:var(--s1);border:1px solid var(--border);border-radius:3px;padding:22px 26px;margin-bottom:14px;position:relative;overflow:hidden}
+.exec-banner::before{content:"ZH";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:"Cormorant Garamond",serif;font-size:90px;color:rgba(200,168,75,.04);line-height:1;pointer-events:none;letter-spacing:-5px}
+.exec-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.exec-score{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:var(--gold);letter-spacing:-3px}
+.exec-score-lbl{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-top:2px}
+.exec-verdict{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--txt);margin-bottom:3px}
+.exec-per{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--txt3)}
+.exec-metrics{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.em{padding:9px 10px;background:var(--s2);border-radius:2px;border:1px solid var(--border)}
+.em-l{font-size:7px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px}
+.em-v{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1}.em-v.r{color:var(--red)}.em-v.g{color:var(--green)}.em-v.a{color:var(--amber)}.em-v.gold{color:var(--gold)}.em-v.b{color:var(--blue)}
+.mh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mh-item{padding:10px 12px;background:var(--s2);border-radius:2px;border:1px solid var(--border);cursor:pointer;transition:all .15s}.mh-item:hover{border-color:var(--border2);background:var(--s3)}
+.mh-name{font-size:9px;font-weight:700;color:var(--txt2);margin-bottom:6px;letter-spacing:.05em}
+.mh-score{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1;margin-bottom:4px}
+.mh-bar{height:2px;background:var(--s4);border-radius:1px;overflow:hidden}.mh-fill{height:100%;border-radius:1px;transition:width 1s ease}
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.sq{padding:12px 14px}.sq.s{background:rgba(72,196,122,.05);border:1px solid rgba(72,196,122,.12)}.sq.w{background:rgba(220,80,80,.05);border:1px solid rgba(220,80,80,.12)}.sq.o{background:rgba(74,133,216,.05);border:1px solid rgba(74,133,216,.12)}.sq.t{background:rgba(212,146,74,.05);border:1px solid rgba(212,146,74,.12)}
+.sq-lbl{font-size:8px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}.sq.s .sq-lbl{color:var(--green)}.sq.w .sq-lbl{color:var(--red)}.sq.o .sq-lbl{color:var(--blue)}.sq.t .sq-lbl{color:var(--amber)}
+.sq-i{font-size:9px;color:var(--txt2);line-height:1.4;margin-bottom:5px;padding-left:9px;position:relative}.sq-i::before{content:"›";position:absolute;left:0;color:var(--txt3)}
+#drill-ov{display:none;animation:fadeUp .2s ease}#drill-ov.open{display:block}
+.drill-back{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2);padding:4px 10px;border:1px solid var(--border2);border-radius:2px;cursor:pointer;transition:all .15s;margin-bottom:12px}.drill-back:hover{color:var(--gold);border-color:rgba(200,168,75,.3)}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}.modal-ov.open{display:flex;animation:fadeIn .15s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:3px;width:680px;max-width:95vw;max-height:85vh;display:flex;flex-direction:column}
+.modal-h{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-title{font-family:"Cormorant Garamond",serif;font-size:17px}.modal-title em{color:var(--gold);font-style:italic}
+.modal-x{width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:var(--s2);border:1px solid var(--border);border-radius:1px;cursor:pointer;font-size:14px;color:var(--txt3);transition:all .15s}.modal-x:hover{color:var(--txt);border-color:var(--border2)}
+.modal-b{flex:1;overflow-y:auto;padding:16px 18px}.modal-b::-webkit-scrollbar{width:3px}.modal-b::-webkit-scrollbar-thumb{background:var(--border2)}
+.modal-f{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end;flex-shrink:0}
+.mod-tabs{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+.mt{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px;border:1px solid var(--border);color:var(--txt3);cursor:pointer;transition:all .15s}.mt:hover{border-color:var(--border2);color:var(--txt2)}.mt.act{border-color:var(--gold);color:var(--gold);background:var(--gold4)}
+.cl-item{display:flex;align-items:center;gap:7px;padding:7px 9px;background:var(--s2);border:1px solid var(--border);border-radius:2px;margin-bottom:5px;transition:all .15s}.cl-item:hover{border-color:var(--border2)}.cl-item.off{opacity:.4}
+.tog{width:28px;height:14px;background:var(--s4);border-radius:7px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}.tog.on{background:var(--gold)}.tog::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}.tog.on::after{left:16px}
+.cl-name{flex:1;font-size:10px;font-weight:500;color:var(--txt);min-width:0}
+.cl-cat{font-size:7px;padding:2px 5px;border-radius:1px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cl-w{font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--txt3);width:30px;text-align:right;flex-shrink:0}
+.cl-del{width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--txt3);cursor:pointer;border-radius:1px;transition:all .15s;font-size:11px;flex-shrink:0}.cl-del:hover{color:var(--red);background:var(--red2)}
+.add-row{display:flex;gap:6px;margin-top:10px}
+.inp{background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:6px 9px;color:var(--txt);font-family:"Manrope",sans-serif;font-size:10px;outline:none;transition:border-color .15s}.inp:focus{border-color:var(--gold)}.inp::placeholder{color:var(--txt3)}select.inp{cursor:pointer}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--s1);border:1px solid var(--gold);color:var(--txt);padding:9px 14px;border-radius:2px;font-size:11px;z-index:1000;animation:fadeUp .25s ease}
+</style>
+</head>
+<body>
+<header class="tb">
+  <div class="tb-logo"><div class="logo-sq">Z</div><div class="tb-name">Zirdok Holdings<small>Auditoría Integral v3</small></div></div>
+  <div class="tb-bc" id="breadcrumb"><span class="bc-item act">Resumen Ejecutivo</span></div>
+  <div class="tb-right">
+    <div class="live-p"><div class="live-d"></div>En vivo</div>
+    <div class="tb-clk" id="clk">--</div>
+    <button class="btn btn-o btn-sm" onclick="openEditor()">&#9881; Conceptos</button>
+    <button class="btn btn-g btn-sm">&#8593; Exportar</button>
+  </div>
+</header>
+<nav class="sb">
+  <div class="sb-grp">Presidencia</div>
+  <div class="sb-item act" id="nav-exec" onclick="go('exec')"><span class="sb-ico">&#10792;</span>Resumen Ejecutivo</div>
+  <div class="sb-grp">Financiero</div>
+  <div class="sb-item" id="nav-financiero" onclick="go('financiero')"><span class="sb-ico">&#9635;</span>Financiero<span class="sb-badge r">7</span></div>
+  <div class="sb-item" id="nav-cobranza" onclick="go('cobranza')"><span class="sb-ico">&#9635;</span>Cobranza<span class="sb-badge r">3</span></div>
+  <div class="sb-item" id="nav-tesoreria" onclick="go('tesoreria')"><span class="sb-ico">&#9635;</span>Tesoreria y Bancos<span class="sb-badge r">4</span></div>
+  <div class="sb-item" id="nav-nomina" onclick="go('nomina')"><span class="sb-ico">&#9635;</span>Nomina y Conciliacion<span class="sb-badge a">3</span></div>
+  <div class="sb-item" id="nav-comercial" onclick="go('comercial')"><span class="sb-ico">&#9635;</span>Comercial<span class="sb-badge g">OK</span></div>
+  <div class="sb-grp">Activos</div>
+  <div class="sb-item" id="nav-activos" onclick="go('activos')"><span class="sb-ico">&#9635;</span>Activos e Inventario<span class="sb-badge a">5</span></div>
+  <div class="sb-item" id="nav-flotilla" onclick="go('flotilla')"><span class="sb-ico">&#9635;</span>Flotilla y Vehiculos<span class="sb-badge a">2</span></div>
+  <div class="sb-grp">Operativo</div>
+  <div class="sb-item" id="nav-kpis" onclick="go('kpis')"><span class="sb-ico">&#9635;</span>KPIs y Desempeno<span class="sb-badge r">4</span></div>
+  <div class="sb-item" id="nav-calidad" onclick="go('calidad')"><span class="sb-ico">&#9635;</span>Control de Calidad<span class="sb-badge r">3</span></div>
+  <div class="sb-item" id="nav-sistemas" onclick="go('sistemas')"><span class="sb-ico">&#9635;</span>Sistemas y TI<span class="sb-badge a">3</span></div>
+  <div class="sb-item" id="nav-comunicaciones" onclick="go('comunicaciones')"><span class="sb-ico">&#9635;</span>Comunicaciones<span class="sb-badge a">2</span></div>
+  <div class="sb-grp">Cumplimiento</div>
+  <div class="sb-item" id="nav-fiscal" onclick="go('fiscal')"><span class="sb-ico">&#9635;</span>Aseg. Fiscal<span class="sb-badge r">5</span></div>
+  <div class="sb-item" id="nav-legal" onclick="go('legal')"><span class="sb-ico">&#9635;</span>Legal y Contratos<span class="sb-badge r">4</span></div>
+  <div class="sb-item" id="nav-ciberseg" onclick="go('ciberseg')"><span class="sb-ico">&#9635;</span>Ciberseguridad<span class="sb-badge a">3</span></div>
+  <div class="sb-grp">Inteligencia</div>
+  <div class="sb-item" id="nav-swat" onclick="go('swat')"><span class="sb-ico">&#9635;</span>SWAT / Riesgos<span class="sb-badge r">6</span></div>
+  <div class="sb-item" id="nav-predicciones" onclick="go('predicciones')"><span class="sb-ico">&#9635;</span>Predicciones<span class="sb-badge r">2</span></div>
+  <div class="sb-item" id="nav-gobierno" onclick="go('gobierno')"><span class="sb-ico">&#9635;</span>Gobierno Corp.<span class="sb-badge a">3</span></div>
+  <div class="sb-foot"><div class="sb-foot-l">Ultimo corte</div><div class="sb-foot-v" id="sbDate">--</div></div>
+</nav>
+<main class="main">
+
+<!-- RESUMEN EJECUTIVO -->
+<div class="screen act" id="screen-exec">
+  <div class="ph"><div><div class="ph-t">Resumen <em>Ejecutivo</em></div><div class="ph-s">Vista presidencial consolidada - Zirdok Holdings - Q2 2025 - 18 modulos activos</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor()">&#9881; Conceptos</button><button class="btn btn-g btn-sm">Generar Informe</button></div></div>
+  <div class="exec-banner">
+    <div class="exec-top">
+      <div>
+        <div class="exec-verdict">Estado General: <span style="color:var(--amber)">Atencion Requerida</span></div>
+        <div class="exec-per">Abr - Jun 2025 &nbsp;&#183;&nbsp; Auditoria: <span id="execDate">--</span></div>
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge r">14 Hallazgos Criticos</span><span class="badge a">9 Urgentes</span><span class="badge g">11 Resueltos</span><span class="badge b">18 Modulos</span>
+        </div>
+      </div>
+      <div style="text-align:right"><div class="exec-score">68</div><div class="exec-score-lbl">Score de Salud / 100</div></div>
+    </div>
+    <div class="exec-metrics">
+      <div class="em"><div class="em-l">Ingresos Q2</div><div class="em-v gold">.2M</div></div>
+      <div class="em"><div class="em-l">Margen Neto</div><div class="em-v a">18%</div></div>
+      <div class="em"><div class="em-l">Cartera Vencida</div><div class="em-v r">23%</div></div>
+      <div class="em"><div class="em-l">SLA Promedio</div><div class="em-v a">88%</div></div>
+      <div class="em"><div class="em-l">Pipeline</div><div class="em-v gold">2.8M</div></div>
+      <div class="em"><div class="em-l">Riesgo Fiscal</div><div class="em-v r">Alto</div></div>
+      <div class="em"><div class="em-l">e.firma Vence</div><div class="em-v r">2 emp.</div></div>
+      <div class="em"><div class="em-l">Contratos OK</div><div class="em-v a">74%</div></div>
+    </div>
+  </div>
+  <div class="g21">
+    <div class="card"><div class="sh"><div class="sh-t">Top Hallazgos Criticos</div><div class="sh-l"></div><div class="sh-c">14 total</div></div><div id="exec-findings"></div></div>
+    <div class="card"><div class="sh"><div class="sh-t">Salud por Modulo</div><div class="sh-l"></div></div><div class="mh-grid" id="mh-grid"></div></div>
+  </div>
+  <div class="card">
+    <div class="sh"><div class="sh-t">Evolucion Score General</div><div class="sh-l"></div></div>
+    <div class="period-row"><button class="pb act" onclick="sp(this,'exec-ch','6m')">6M</button><button class="pb" onclick="sp(this,'exec-ch','12m')">12M</button></div>
+    <svg id="exec-ch" class="ch" height="120" viewBox="0 0 800 120"></svg>
+    <div class="hc"><div class="hci"><div class="hcd" style="background:var(--gold)"></div>Score general</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Financiero</div><div class="hci"><div class="hcd" style="background:var(--blue)"></div>Operativo</div><div class="hci"><div class="hcd" style="background:var(--amber)"></div>Cumplimiento</div></div>
+  </div>
+</div>
+
+<!-- FINANCIERO -->
+<div class="screen" id="screen-financiero">
+  <div class="ph"><div><div class="ph-t">Estado <em>Financiero</em></div><div class="ph-s">Resultados, rentabilidad, gastos, control de ventas y gastos presidencia</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('financiero')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card click" onclick="drill('F-ing')"><div class="c-lbl">Ingresos Q2</div><div class="c-val gold">.2M</div><div class="c-d"><span class="du">+12%</span><span class="df">vs Q1</span></div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">EBITDA</div><div class="c-val g">20K</div><div class="c-sub">Margen: 19.5%</div></div>
+    <div class="card"><div class="c-lbl">Gastos Operativos</div><div class="c-val a">.1M</div><div class="c-d"><span class="dd">+8%</span><span class="df">vs presupuesto</span></div></div>
+    <div class="card click" onclick="drill('F-fac')"><div class="c-lbl">Facturacion sin Contrato</div><div class="c-val r">3 casos</div><div class="c-sub">Ventas no autorizadas</div><div class="zh">zoom</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Ingresos por Empresa</div><div class="sh-l"></div></div>
+      <div class="period-row"><button class="pb act" onclick="sp(this,'fin-ch','3m')">3M</button><button class="pb" onclick="sp(this,'fin-ch','6m')">6M</button><button class="pb" onclick="sp(this,'fin-ch','12m')">12M</button></div>
+      <svg id="fin-ch" class="ch" height="130" viewBox="0 0 400 130"></svg>
+      <div class="hc"><div class="hci"><div class="hcd" style="background:var(--gold)"></div>Batia USA</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Servicia</div><div class="hci"><div class="hcd" style="background:var(--blue)"></div>Ariah</div><div class="hci"><div class="hcd" style="background:var(--amber)"></div>Futuro AM</div></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Tabla Ingresos</div><div class="sh-l"></div></div>
+        <div class="tw"><table><thead><tr><th>Empresa</th><th>Q1</th><th>Q2</th><th>Delta</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Batia USA</td><td class="mono">.8M</td><td class="mono">.1M</td><td class="mono grn">+17%</td><td><span class="badge g">En meta</span></td></tr>
+          <tr><td class="b">Servicia</td><td class="mono">20K</td><td class="mono">40K</td><td class="mono grn">+15%</td><td><span class="badge g">En meta</span></td></tr>
+          <tr><td class="b">Ariah</td><td class="mono">10K</td><td class="mono">80K</td><td class="mono grn">+33%</td><td><span class="badge g">Crece</span></td></tr>
+          <tr><td class="b">Futuro AM</td><td class="mono">80K</td><td class="mono">10K</td><td class="mono amb">+6%</td><td><span class="badge a">Bajo meta</span></td></tr>
+          <tr><td class="b">YankiAI</td><td class="mono">/bin/sh</td><td class="mono">0K</td><td class="mono">Pre-rev</td><td><span class="badge b">Beta</span></td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Gastos vs Presupuesto</div><div class="sh-l"></div></div>
+      <div id="fin-gastos"></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Gastos de Presidencia - Validacion</div><div class="sh-l"></div></div>
+        <div class="tw"><table><thead><tr><th>Concepto</th><th>Importe</th><th>Fecha</th><th>Es tuyo?</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Vuelo CDMX-LAX</td><td class="mono">8,400</td><td class="mono">12 Jun</td><td><span class="badge g">Confirmado</span></td></tr>
+          <tr><td class="b">Hotel Hancock Park</td><td class="mono">2,200</td><td class="mono">13 Jun</td><td><span class="badge g">Confirmado</span></td></tr>
+          <tr><td class="b">Cena reunion inversores</td><td class="mono">,800</td><td class="mono">15 Jun</td><td><span class="badge a">Verificar</span></td></tr>
+          <tr><td class="b">Suscripcion software</td><td class="mono">,100</td><td class="mono">20 Jun</td><td><span class="badge r">No reconocido</span></td></tr>
+        </tbody></table></div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Control de Ventas - Facturacion Autorizada</div><div class="sh-l"></div></div>
+        <div class="fi click" onclick="drill('F-fac')"><div class="fi-n">!</div><div class="fi-b"><div class="fi-t">3 facturas sin contrato de respaldo detectadas</div><div class="fi-d">Batia USA: 2 facturas sin contrato vigente. Ariah: 1 factura por servicio no contratado.</div><div class="fi-a">Financiero - Ventas no autorizadas</div></div><span class="badge r">Critico</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COBRANZA -->
+<div class="screen" id="screen-cobranza">
+  <div class="ph"><div><div class="ph-t">Control de <em>Cobranza</em></div><div class="ph-s">Cartera por antiguedad - Clientes con retraso - Tiempos de cobro</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('cobranza')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Cartera Total</div><div class="c-val gold">.2M</div></div>
+    <div class="card"><div class="c-lbl">Al corriente (0-30d)</div><div class="c-val g">.1M</div><div class="c-sub">50% del total</div></div>
+    <div class="card click" onclick="drill('COB-1')"><div class="c-lbl">Vencida (31-90d)</div><div class="c-val a">.16M</div><div class="c-sub">28% en seguimiento</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('COB-2')"><div class="c-lbl">Critica (+90d)</div><div class="c-val r">68K</div><div class="c-sub">23% accion urgente</div><div class="zh">zoom</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Clientes con Retraso</div><div class="sh-l"></div><div class="sh-c">Semaforo de cartera</div></div>
+      <div class="tw"><table><thead><tr><th>Cliente</th><th>Empresa</th><th>Monto</th><th>Dias</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Cliente Alpha</td><td>Batia USA</td><td class="mono red">20K</td><td class="mono red">112d</td><td><span class="badge r">Critico</span></td></tr>
+        <tr><td class="b">Cliente Beta</td><td>Servicia</td><td class="mono red">80K</td><td class="mono red">98d</td><td><span class="badge r">Critico</span></td></tr>
+        <tr><td class="b">Cliente Gamma</td><td>Batia USA</td><td class="mono amb">10K</td><td class="mono amb">67d</td><td><span class="badge a">Urgente</span></td></tr>
+        <tr><td class="b">Cliente Delta</td><td>Ariah</td><td class="mono amb">80K</td><td class="mono amb">52d</td><td><span class="badge a">Urgente</span></td></tr>
+        <tr><td class="b">Cliente Epsilon</td><td>Servicia</td><td class="mono">5K</td><td class="mono">38d</td><td><span class="badge gold">Atencion</span></td></tr>
+        <tr><td class="b">Cliente Zeta</td><td>Batia USA</td><td class="mono">8K</td><td class="mono">31d</td><td><span class="badge gold">Atencion</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Evolucion Dias de Cobranza</div><div class="sh-l"></div></div>
+      <div class="period-row"><button class="pb act" onclick="sp(this,'cob-ch','6m')">6M</button><button class="pb" onclick="sp(this,'cob-ch','12m')">12M</button></div>
+      <svg id="cob-ch" class="ch" height="110" viewBox="0 0 400 110"></svg>
+      <div class="hc"><div class="hci"><div class="hcd" style="background:var(--red)"></div>Dias promedio</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Meta 30d</div></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Estrategia de Recuperacion</div><div class="sh-l"></div></div>
+        <div class="fi"><div class="fi-n">C1</div><div class="fi-b"><div class="fi-t">Activar cobranza juridica para +90 dias</div><div class="fi-d">8 clientes en mora critica. Carta formal + suspension de servicio.</div><div class="fi-a">Resp: Debora Sacal - Plazo: 15 Jul</div></div><span class="badge r">Sin iniciar</span></div>
+        <div class="fi"><div class="fi-n">C2</div><div class="fi-b"><div class="fi-t">Dashboard cobranza en tiempo real</div><div class="fi-d">Alerta automatica en dia 30 a CEO y finanzas.</div><div class="fi-a">Resp: Ariah/TI - Plazo: 20 Jul</div></div><span class="badge a">En diseno</span></div>
+        <div class="fi"><div class="fi-n">C3</div><div class="fi-b"><div class="fi-t">Politica de descuento por pronto pago</div><div class="fi-d">2% descuento por pago antes del dia 20. Reduce ciclo promedio.</div><div class="fi-a">Resp: Finanzas - Plazo: Q3</div></div><span class="badge b">Propuesta</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESORERIA Y BANCOS -->
+<div class="screen" id="screen-tesoreria">
+  <div class="ph"><div><div class="ph-t">Tesoreria y <em>Bancos</em></div><div class="ph-s">Control de cuentas - Conciliacion bancaria - Deteccion de cuentas no registradas</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('tesoreria')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Cuentas Registradas</div><div class="c-val gold">14</div><div class="c-sub">En tesoreria oficial</div></div>
+    <div class="card click" onclick="drill('TES-1')"><div class="c-lbl">Cuentas No Registradas</div><div class="c-val r">2</div><div class="c-sub">Detectadas en depositos clientes</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Saldo Consolidado</div><div class="c-val g">.4M</div><div class="c-sub">Todas las entidades</div></div>
+    <div class="card click" onclick="drill('TES-2')"><div class="c-lbl">Transferencias sin soporte</div><div class="c-val r">5</div><div class="c-sub">Entre empresas del grupo</div><div class="zh">zoom</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Inventario de Cuentas Bancarias</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Banco</th><th>Empresa</th><th>Cuenta</th><th>Saldo</th><th>Registrada</th><th>Conc.</th></tr></thead>
+      <tbody>
+        <tr><td class="b">BBVA</td><td>Batia USA</td><td class="mono">****4821</td><td class="mono grn">40K</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Santander</td><td>Servicia</td><td class="mono">****2290</td><td class="mono grn">20K</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Banamex</td><td>Zirdok Hold.</td><td class="mono">****7731</td><td class="mono grn">80K</td><td><span class="badge g">Si</span></td><td><span class="badge a">Pend.</span></td></tr>
+        <tr><td class="b">HSBC</td><td>Ariah</td><td class="mono">****5509</td><td class="mono amb">10K</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Mercury</td><td>Futuro AM LLC</td><td class="mono">****0044</td><td class="mono">80K</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b red">Banco no identificado</td><td>???</td><td class="mono">****8823</td><td class="mono red">--</td><td><span class="badge r">NO</span></td><td><span class="badge r">Alerta</span></td></tr>
+        <tr><td class="b red">Banco no identificado</td><td>???</td><td class="mono">****3341</td><td class="mono red">--</td><td><span class="badge r">NO</span></td><td><span class="badge r">Alerta</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Conciliacion Bancaria</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('TES-1')"><div class="fi-n">T1</div><div class="fi-b"><div class="fi-t">2 cuentas con depositos de clientes sin registro en tesoreria</div><div class="fi-d">Depositos cruzados con registros de clientes revelan cuentas no declaradas. Investigacion urgente.</div><div class="fi-a">Tesoreria - Control de cuentas</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">T2</div><div class="fi-b"><div class="fi-t">5 transferencias inter-empresa sin soporte</div><div class="fi-d">Movimientos entre Batia, Servicia y Ariah sin contrato de prestamo o acta.</div><div class="fi-a">Tesoreria - Gobierno</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">T3</div><div class="fi-b"><div class="fi-t">Caja chica sin conciliar desde Marzo</div><div class="fi-d">3 fondos de caja chica sin justificar: Batia CDMX, Servicia, Ariah.</div><div class="fi-a">Tesoreria - Efectivo</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">T4</div><div class="fi-b"><div class="fi-t">Anticipos a proveedores no liquidados</div><div class="fi-d">80K en anticipos sin entrega de servicio o devolucion. Antiguedad: 4-6 meses.</div><div class="fi-a">Tesoreria - Proveedores</div></div><span class="badge a">Urgente</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOMINA Y CONCILIACION -->
+<div class="screen" id="screen-nomina">
+  <div class="ph"><div><div class="ph-t">Nomina y <em>Conciliacion</em></div><div class="ph-s">Captura y cruce de datos - Empleados contratados vs cobrados vs pagados</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('nomina')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Empleados Contratados</div><div class="c-val gold">87</div></div>
+    <div class="card"><div class="c-lbl">Cobrados a Clientes</div><div class="c-val g">82</div><div class="c-sub">5 sin cobrar al cliente</div></div>
+    <div class="card click" onclick="drill('NOM-1')"><div class="c-lbl">Diferencia Nomina</div><div class="c-val r">8K</div><div class="c-sub">vs nomina pagada</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">IMSS al corriente</div><div class="c-val a">94%</div><div class="c-sub">Batia USA pendiente</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Conciliacion - Captura de Datos</div><div class="sh-l"></div></div>
+      <table style="margin-bottom:8px"><thead><tr><th>Rubro</th><th>Auditado</th><th>Registrado</th><th>Diferencia</th></tr></thead><tbody id="conc-body"></tbody></table>
+      <div style="font-size:9px;color:var(--txt3);font-family:'JetBrains Mono',monospace">* Edita los valores para calcular diferencias automaticamente</div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos de Nomina</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('NOM-1')"><div class="fi-n">N1</div><div class="fi-b"><div class="fi-t">Diferencia 8K entre nomina pagada y registrada</div><div class="fi-d">3 empleados con pagos que no coinciden con contrato. Posible nomina fantasma.</div><div class="fi-a">Nomina - Control</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">N2</div><div class="fi-b"><div class="fi-t">5 empleados no cobrados al cliente</div><div class="fi-d">Personal asignado a proyectos sin factura correspondiente al cliente.</div><div class="fi-a">Nomina - Facturacion</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">N3</div><div class="fi-b"><div class="fi-t">Horas extra no autorizadas - 2K</div><div class="fi-d">Batia USA: horas extra sin aprobacion del gerente. No esta en presupuesto.</div><div class="fi-a">Nomina - Control</div></div><span class="badge a">Urgente</span></div>
+      <div style="margin-top:14px">
+        <div class="sh"><div class="sh-t">Tendencia Nomina</div><div class="sh-l"></div></div>
+        <div class="period-row"><button class="pb act" onclick="sp(this,'nom-ch','3m')">3M</button><button class="pb" onclick="sp(this,'nom-ch','6m')">6M</button></div>
+        <svg id="nom-ch" class="ch" height="90" viewBox="0 0 400 90"></svg>
+        <div class="hc"><div class="hci"><div class="hcd" style="background:var(--gold)"></div>Nomina pagada</div><div class="hci"><div class="hcd" style="background:var(--blue)"></div>Cobrado a cliente</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVOS E INVENTARIO -->
+<div class="screen" id="screen-activos">
+  <div class="ph"><div><div class="ph-t">Activos e <em>Inventario</em></div><div class="ph-s">Inventario patrimonial, maquinaria, equipo TI, IP y depositos</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('activos')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Activos Totales</div><div class="c-val gold">$28.4M</div></div>
+    <div class="card click" onclick="drill('ACT-1')"><div class="c-lbl">Sin Documentar</div><div class="c-val r">16</div><div class="c-sub">Sin entidad juridica</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Inv. Materiales Sumco</div><div class="c-val a">62%</div><div class="c-sub">Inventariado</div></div>
+    <div class="card"><div class="c-lbl">IP Registrada</div><div class="c-val g">4</div><div class="c-sub">Marcas + software</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Inventario por Categoria</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Categoria</th><th>Uds.</th><th>Valor</th><th>Depr.</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Equipo TI / Computadoras</td><td class="mono">34</td><td class="mono">$2.1M</td><td class="mono red">72%</td><td><span class="badge a">Parcial</span></td></tr>
+        <tr><td class="b">Robots y Maquinaria</td><td class="mono">8</td><td class="mono">$4.8M</td><td class="mono">30%</td><td><span class="badge g">Auditado</span></td></tr>
+        <tr><td class="b">Materiales Sumco</td><td class="mono">--</td><td class="mono">$1.2M</td><td class="mono">--</td><td><span class="badge a">Parcial</span></td></tr>
+        <tr><td class="b">Licencias Software</td><td class="mono">22</td><td class="mono">$480K</td><td class="mono">--</td><td><span class="badge r">Sin asignar</span></td></tr>
+        <tr><td class="b">Servidores / Cloud</td><td class="mono">12</td><td class="mono">$620K</td><td class="mono amb">55%</td><td><span class="badge r">Sin entidad</span></td></tr>
+        <tr><td class="b">Mobiliario</td><td class="mono">67</td><td class="mono">$340K</td><td class="mono grn">30%</td><td><span class="badge g">Auditado</span></td></tr>
+        <tr><td class="b">Telefonos Corporativos</td><td class="mono">24</td><td class="mono">$180K</td><td class="mono amb">45%</td><td><span class="badge a">Parcial</span></td></tr>
+        <tr><td class="b">IP / Marcas / Patentes</td><td class="mono">4</td><td class="mono">$2.0M</td><td class="mono">--</td><td><span class="badge g">Registrado</span></td></tr>
+        <tr><td class="b">Depositos en garantia</td><td class="mono">3</td><td class="mono">$480K</td><td class="mono">--</td><td><span class="badge a">Verificar</span></td></tr>
+        <tr><td class="b">Uniformes y EPP</td><td class="mono">--</td><td class="mono">$95K</td><td class="mono">--</td><td><span class="badge a">Parcial</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos de Activos</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('ACT-1')"><div class="fi-n">A1</div><div class="fi-b"><div class="fi-t">16 activos sin entidad juridica asignada</div><div class="fi-d">Riesgo fiscal: deduccion no valida ante SAT. Requiere asignacion urgente.</div><div class="fi-a">Activos - Juridico</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">A2</div><div class="fi-b"><div class="fi-t">Equipo TI al 72% de depreciacion</div><div class="fi-d">Plan de renovacion necesario. Estimado: $600K inversion 2025-2026.</div><div class="fi-a">Activos - TI</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">A3</div><div class="fi-b"><div class="fi-t">Inventario Sumco al 62% - sin conteo fisico</div><div class="fi-d">Materiales sin conteo fisico trimestral. Diferencias no cuantificadas.</div><div class="fi-a">Activos - Sumco</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">A4</div><div class="fi-b"><div class="fi-t">Depositos en garantia sin documentacion</div><div class="fi-d">$480K en garantias sin contrato de respaldo formal.</div><div class="fi-a">Activos - Legal</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">A5</div><div class="fi-b"><div class="fi-t">Licencias software duplicadas / sin asignar</div><div class="fi-d">4 licencias activas en entidades que no las utilizan.</div><div class="fi-a">Activos - Software</div></div><span class="badge gold">Atencion</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOTILLA -->
+<div class="screen" id="screen-flotilla">
+  <div class="ph"><div><div class="ph-t">Flotilla y <em>Vehiculos</em></div><div class="ph-s">Padron, tenencias, seguros, asignacion y bitacora de uso</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('flotilla')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Vehiculos Totales</div><div class="c-val gold">12</div></div>
+    <div class="card click" onclick="drill('FLOT-1')"><div class="c-lbl">Tenencias Vencidas</div><div class="c-val r">3</div><div class="c-sub">Requieren pago urgente</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Seguros por Vencer</div><div class="c-val a">2</div><div class="c-sub">Proximos 30 dias</div></div>
+    <div class="card"><div class="c-lbl">Con Bitacora Activa</div><div class="c-val g">8</div><div class="c-sub">4 sin bitacora</div></div>
+  </div>
+  <div class="card">
+    <div class="sh"><div class="sh-t">Padron de Flotilla</div><div class="sh-l"></div></div>
+    <div class="tw"><table><thead><tr><th>Vehiculo</th><th>Placas</th><th>Empresa</th><th>Asignado a</th><th>Seguro</th><th>Tenencia</th><th>Verificacion</th><th>Bitacora</th></tr></thead>
+    <tbody>
+      <tr><td class="b">Sprinter 2022</td><td class="mono">ABC-123</td><td>Batia USA</td><td>Operaciones</td><td><span class="badge g">Vigente</span></td><td><span class="badge g">Pagada</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">Si</span></td></tr>
+      <tr><td class="b">Camioneta 2021</td><td class="mono">XYZ-456</td><td>Batia USA</td><td>J. Garcia</td><td><span class="badge a">Vence 30d</span></td><td><span class="badge g">Pagada</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">Si</span></td></tr>
+      <tr><td class="b">Sedan 2020</td><td class="mono">QRS-789</td><td>Servicia</td><td>No asignado</td><td><span class="badge r">VENCIDO</span></td><td><span class="badge r">VENCIDA</span></td><td><span class="badge a">Pend.</span></td><td><span class="badge r">No</span></td></tr>
+      <tr><td class="b">Pickup 2023</td><td class="mono">MNO-321</td><td>Sumco</td><td>R. Lopez</td><td><span class="badge g">Vigente</span></td><td><span class="badge r">VENCIDA</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">Si</span></td></tr>
+      <tr><td class="b">Van 2019</td><td class="mono">PQR-654</td><td>Batia USA</td><td>Supervision</td><td><span class="badge g">Vigente</span></td><td><span class="badge r">VENCIDA</span></td><td><span class="badge r">Venc.</span></td><td><span class="badge a">Parcial</span></td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+
+<!-- KPIS Y DESEMPENO -->
+<div class="screen" id="screen-kpis">
+  <div class="ph"><div><div class="ph-t">KPIs y <em>Desempeno</em></div><div class="ph-s">Empleados bajo KPI - Regla de 3 meses - Supervision inteligente - Claridad de rol</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('kpis')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">NPS Grupo</div><div class="c-val gold">67</div><div class="c-d"><span class="du">+4pts</span><span class="df">Q1</span></div></div>
+    <div class="card click" onclick="drill('K-3m')"><div class="c-lbl">Regla 3 Meses - Alerta</div><div class="c-val r">4</div><div class="c-sub">Empleados bajo KPI 3+ meses</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('K-rol')"><div class="c-lbl">Sin Descripcion de Puesto</div><div class="c-val r">18</div><div class="c-sub">Sin objetivos formales</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Uso Sist. Supervision</div><div class="c-val a">54%</div><div class="c-sub">Meta: 100% cobertura</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Empleados con KPI Bajo - Regla 3 Meses</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Empleado</th><th>Empresa</th><th>KPI</th><th>Meses bajo</th><th>Plan correccion</th><th>Accion</th></tr></thead>
+      <tbody>
+        <tr><td class="b">A. Martinez</td><td>Servicia</td><td class="mono red">62%</td><td class="mono red">5 meses</td><td><span class="badge r">Sin plan</span></td><td><span class="badge r">Desvinculacion</span></td></tr>
+        <tr><td class="b">R. Dominguez</td><td>Ariah</td><td class="mono red">68%</td><td class="mono red">4 meses</td><td><span class="badge a">En proceso</span></td><td><span class="badge a">Revision Jul</span></td></tr>
+        <tr><td class="b">L. Fuentes</td><td>Batia USA</td><td class="mono red">71%</td><td class="mono red">3 meses</td><td><span class="badge g">Activo</span></td><td><span class="badge gold">Seguimiento</span></td></tr>
+        <tr><td class="b">P. Sanchez</td><td>Servicia</td><td class="mono red">70%</td><td class="mono red">3 meses</td><td><span class="badge r">Sin plan</span></td><td><span class="badge r">Desvinculacion</span></td></tr>
+      </tbody></table></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">KPIs por Empresa</div><div class="sh-l"></div></div>
+        <table><thead><tr><th>Empresa</th><th>KPI</th><th>Actual</th><th>Meta</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="b">Batia USA</td><td>Retencion</td><td class="mono">91%</td><td class="mono">90%</td><td><span class="badge g">OK</span></td></tr>
+          <tr><td class="b">Servicia</td><td>SLA</td><td class="mono red">84%</td><td class="mono">95%</td><td><span class="badge r">No</span></td></tr>
+          <tr><td class="b">Ariah</td><td>Entregas/sem</td><td class="mono red">0.6</td><td class="mono">1.0</td><td><span class="badge r">No</span></td></tr>
+          <tr><td class="b">Futuro AM</td><td>Retorno</td><td class="mono">8.2%</td><td class="mono">10%</td><td><span class="badge a">Cerca</span></td></tr>
+          <tr><td class="b">YankiAI</td><td>DAU Beta</td><td class="mono">320</td><td class="mono">500</td><td><span class="badge a">Cerca</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">KPI Tendencia</div><div class="sh-l"></div></div>
+      <div class="period-row"><button class="pb act" onclick="sp(this,'kpi-ch','3m')">3M</button><button class="pb" onclick="sp(this,'kpi-ch','6m')">6M</button></div>
+      <svg id="kpi-ch" class="ch" height="110" viewBox="0 0 400 110"></svg>
+      <div class="hc"><div class="hci"><div class="hcd" style="background:var(--blue)"></div>NPS/10</div><div class="hci"><div class="hcd" style="background:var(--gold)"></div>SLA%</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Resolucion%</div></div>
+      <div style="margin-top:14px">
+        <div class="sh"><div class="sh-t">Sistema de Supervision Inteligente</div><div class="sh-l"></div></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">Batia USA - cobertura supervision</div><div class="status-val">88%</div><span class="status-badge"><span class="badge g">OK</span></span></div>
+        <div class="status-row"><div class="status-ico a"></div><div class="status-nm">Servicia - cobertura supervision</div><div class="status-val">54%</div><span class="status-badge"><span class="badge a">Bajo</span></span></div>
+        <div class="status-row"><div class="status-ico r"></div><div class="status-nm">Ariah - cobertura supervision</div><div class="status-val">30%</div><span class="status-badge"><span class="badge r">Critico</span></span></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">Alertas atendidas vs generadas</div><div class="status-val">76%</div><span class="status-badge"><span class="badge a">Regular</span></span></div>
+        <div style="margin-top:10px">
+          <div class="sh"><div class="sh-t">Claridad de Rol por Empresa</div><div class="sh-l"></div></div>
+          <div class="pr"><div class="pr-l">Batia USA</div><div class="pr-t"><div class="pr-f g" style="width:92%"></div></div><div class="pr-v">92%</div></div>
+          <div class="pr"><div class="pr-l">Servicia</div><div class="pr-t"><div class="pr-f a" style="width:68%"></div></div><div class="pr-v">68%</div></div>
+          <div class="pr"><div class="pr-l">Ariah</div><div class="pr-t"><div class="pr-f r" style="width:45%"></div></div><div class="pr-v">45%</div></div>
+          <div class="pr"><div class="pr-l">Futuro AM</div><div class="pr-t"><div class="pr-f gold" style="width:80%"></div></div><div class="pr-v">80%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROL DE CALIDAD -->
+<div class="screen" id="screen-calidad">
+  <div class="ph"><div><div class="ph-t">Control de <em>Calidad</em></div><div class="ph-s">Semaforo de desempeno - Quejas - Deteccion - NPS - Tiempo en calificacion</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('calidad')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Quejas Q2</div><div class="c-val r">48</div><div class="c-d"><span class="dd">+12%</span><span class="df">vs Q1</span></div></div>
+    <div class="card"><div class="c-lbl">Resuelta en SLA</div><div class="c-val a">79%</div><div class="c-sub">Meta: 95%</div></div>
+    <div class="card"><div class="c-lbl">Reincidencia</div><div class="c-val r">22%</div><div class="c-sub">Misma queja, mismo proceso</div></div>
+    <div class="card"><div class="c-lbl">CSAT Promedio</div><div class="c-val gold">7.8</div><div class="c-sub">Escala 1-10</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Semaforo de Calidad por Empresa</div><div class="sh-l"></div></div>
+      <div class="semaforo-grid">
+        <div class="sem-col red-col">
+          <div class="sem-hdr"><div class="sem-dot r"></div><span style="color:var(--red)">Rojo - Critico</span></div>
+          <div class="sem-item"><div class="sem-name">Servicia</div><div class="sem-meta">SLA: 84% - NPS: 52</div><div class="sem-time">3 meses en rojo</div></div>
+          <div class="sem-item"><div class="sem-name">Ariah</div><div class="sem-meta">Entrega: 0.6/sem - Retrabajo: 22%</div><div class="sem-time">2 meses en rojo</div></div>
+        </div>
+        <div class="sem-col amb-col">
+          <div class="sem-hdr"><div class="sem-dot a"></div><span style="color:var(--amber)">Amarillo - Atencion</span></div>
+          <div class="sem-item"><div class="sem-name">Futuro AM</div><div class="sem-meta">Retorno: 8.2% - Meta: 10%</div><div class="sem-time">1 mes en amarillo</div></div>
+          <div class="sem-item"><div class="sem-name">Sumco</div><div class="sem-meta">Inventario: 62% - Desp: 4%</div><div class="sem-time">2 meses en amarillo</div></div>
+        </div>
+        <div class="sem-col grn-col">
+          <div class="sem-hdr"><div class="sem-dot g"></div><span style="color:var(--green)">Verde - En meta</span></div>
+          <div class="sem-item"><div class="sem-name">Batia USA</div><div class="sem-meta">SLA: 94% - NPS: 78</div><div class="sem-time">4 meses en verde</div></div>
+          <div class="sem-item"><div class="sem-name">YankiAI</div><div class="sem-meta">DAU: 320 - Ret: 82%</div><div class="sem-time">2 meses en verde</div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="sh"><div class="sh-t">Evolucion Quejas</div><div class="sh-l"></div></div>
+        <div class="period-row"><button class="pb act" onclick="sp(this,'cal-ch','3m')">3M</button><button class="pb" onclick="sp(this,'cal-ch','6m')">6M</button></div>
+        <svg id="cal-ch" class="ch" height="90" viewBox="0 0 400 90"></svg>
+        <div class="hc"><div class="hci"><div class="hcd" style="background:var(--red)"></div>Quejas</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Resueltas</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Deteccion por Canal</div><div class="sh-l"></div></div>
+      <table><thead><tr><th>Canal</th><th>Volumen</th><th>Resp. prom.</th><th>% Resueltas</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Email</td><td class="mono">18</td><td class="mono">4.2h</td><td class="mono grn">89%</td></tr>
+        <tr><td class="b">WhatsApp</td><td class="mono">14</td><td class="mono">1.8h</td><td class="mono grn">93%</td></tr>
+        <tr><td class="b">Llamada</td><td class="mono">10</td><td class="mono">0.5h</td><td class="mono amb">70%</td></tr>
+        <tr><td class="b">CRM directo</td><td class="mono">6</td><td class="mono">8.4h</td><td class="mono red">50%</td></tr>
+      </tbody></table>
+      <div style="margin-top:14px">
+        <div class="sh"><div class="sh-t">Hallazgos de Calidad</div><div class="sh-l"></div></div>
+        <div class="fi click" onclick="drill('CAL-1')"><div class="fi-n">Q1</div><div class="fi-b"><div class="fi-t">Servicia en rojo 3 meses consecutivos</div><div class="fi-d">SLA 84%, NPS 52. Sin plan de mejora aprobado.</div><div class="fi-a">Calidad - Servicia</div></div><span class="badge r">Critico</span></div>
+        <div class="fi"><div class="fi-n">Q2</div><div class="fi-b"><div class="fi-t">Reincidencia 22% - mismos procesos fallando</div><div class="fi-d">Batia USA: 3 procesos recurrentes. Ariah: 2. Sin correccion estructural.</div><div class="fi-a">Calidad - Proceso</div></div><span class="badge a">Urgente</span></div>
+        <div class="fi"><div class="fi-n">Q3</div><div class="fi-b"><div class="fi-t">6 conversaciones con insatisfaccion no reportada</div><div class="fi-d">Monitoreo detecto quejas implicitas no formalizadas en CRM.</div><div class="fi-a">Calidad - Deteccion</div></div><span class="badge a">Urgente</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SISTEMAS Y TI -->
+<div class="screen" id="screen-sistemas">
+  <div class="ph"><div><div class="ph-t">Sistemas y <em>Tecnologia</em></div><div class="ph-s">Utilizacion Ariah + SINGA - Accesos - Backups - Seguridad - LFPD</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('sistemas')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Sistemas Activos</div><div class="c-val gold">12</div><div class="c-sub">En todo el grupo</div></div>
+    <div class="card click" onclick="drill('SIS-1')"><div class="c-lbl">Uso Ariah - Promedio</div><div class="c-val a">58%</div><div class="c-sub">Meta: 85% adopcion</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('SIS-2')"><div class="c-lbl">Accesos No Revocados</div><div class="c-val r">14</div><div class="c-sub">Ex-empleados con acceso</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Ultimo Backup</div><div class="c-val g">Hoy</div><div class="c-sub">Sistemas criticos</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Utilizacion por Sistema</div><div class="sh-l"></div></div>
+      <div class="pr"><div class="pr-l">SINGA (fiscal)</div><div class="pr-t"><div class="pr-f g" style="width:88%"></div></div><div class="pr-v">88%</div></div>
+      <div class="pr"><div class="pr-l">Ariah - Servicia</div><div class="pr-t"><div class="pr-f a" style="width:62%"></div></div><div class="pr-v">62%</div></div>
+      <div class="pr"><div class="pr-l">Ariah - Batia</div><div class="pr-t"><div class="pr-f a" style="width:55%"></div></div><div class="pr-v">55%</div></div>
+      <div class="pr"><div class="pr-l">CRM Comercial</div><div class="pr-t"><div class="pr-f r" style="width:38%"></div></div><div class="pr-v">38%</div></div>
+      <div class="pr"><div class="pr-l">Sist. Supervision</div><div class="pr-t"><div class="pr-f a" style="width:54%"></div></div><div class="pr-v">54%</div></div>
+      <div class="pr"><div class="pr-l">HR / Nomina</div><div class="pr-t"><div class="pr-f g" style="width:91%"></div></div><div class="pr-v">91%</div></div>
+      <div class="pr"><div class="pr-l">Tesoreria / Bancos</div><div class="pr-t"><div class="pr-f gold" style="width:80%"></div></div><div class="pr-v">80%</div></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Uso Ariah - Tendencia</div><div class="sh-l"></div></div>
+        <div class="period-row"><button class="pb act" onclick="sp(this,'sis-ch','3m')">3M</button><button class="pb" onclick="sp(this,'sis-ch','6m')">6M</button></div>
+        <svg id="sis-ch" class="ch" height="90" viewBox="0 0 400 90"></svg>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Seguridad y Accesos</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('SIS-2')"><div class="fi-n">S1</div><div class="fi-b"><div class="fi-t">14 accesos activos de ex-empleados</div><div class="fi-d">Riesgo alto de fuga de informacion o sabotaje. Revocar inmediatamente.</div><div class="fi-a">Seguridad - Accesos</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">S2</div><div class="fi-b"><div class="fi-t">CRM con adopcion al 38%</div><div class="fi-d">62% de prospectos sin registro. Informacion comercial fuera del sistema.</div><div class="fi-a">Sistemas - CRM</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">S3</div><div class="fi-b"><div class="fi-t">LFPD - Sin aviso de privacidad en 3 empresas</div><div class="fi-d">Batia USA, Ariah y YankiAI sin aviso actualizado.</div><div class="fi-a">Cumplimiento - LFPD</div></div><span class="badge a">Urgente</span></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Estado de Backups</div><div class="sh-l"></div></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">Bases de datos produccion</div><div class="status-val">Hoy 2:00am</div><span class="status-badge"><span class="badge g">OK</span></span></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">Documentos Drive</div><div class="status-val">Hoy</div><span class="status-badge"><span class="badge g">OK</span></span></div>
+        <div class="status-row"><div class="status-ico a"></div><div class="status-nm">Servidor local Batia</div><div class="status-val">Hace 8 dias</div><span class="status-badge"><span class="badge a">Atrasado</span></span></div>
+        <div class="status-row"><div class="status-ico r"></div><div class="status-nm">Prueba de restauracion</div><div class="status-val">Hace 4 meses</div><span class="status-badge"><span class="badge r">Requerido</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMUNICACIONES -->
+<div class="screen" id="screen-comunicaciones">
+  <div class="ph"><div><div class="ph-t"><em>Comunicaciones</em></div><div class="ph-s">Dominios - Email - Telefonia - Redes sociales - WhatsApp - CRM</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('comunicaciones')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Dominios Vigentes</div><div class="c-val g">8</div><div class="c-sub">SSL activo</div></div>
+    <div class="card click" onclick="drill('COM-1')"><div class="c-lbl">Email Ex-empleados</div><div class="c-val r">7</div><div class="c-sub">Sin deshabilitar</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Respuesta Prom.</div><div class="c-val a">4.2h</div><div class="c-sub">Meta: menos de 2h</div></div>
+    <div class="card"><div class="c-lbl">RRSS con Control</div><div class="c-val a">60%</div><div class="c-sub">4 de 10 sin control</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Estado de Dominios</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Dominio</th><th>Empresa</th><th>Vence</th><th>SSL</th><th>Uptime</th></tr></thead>
+      <tbody>
+        <tr><td class="b">zirdok.com</td><td>Holdings</td><td class="mono grn">Dec 2025</td><td><span class="badge g">OK</span></td><td class="mono grn">99.9%</td></tr>
+        <tr><td class="b">servicia.mx</td><td>Servicia</td><td class="mono grn">Aug 2025</td><td><span class="badge g">OK</span></td><td class="mono grn">99.7%</td></tr>
+        <tr><td class="b">ariahsystems.com</td><td>Ariah</td><td class="mono grn">Nov 2025</td><td><span class="badge g">OK</span></td><td class="mono grn">99.8%</td></tr>
+        <tr><td class="b">futuromgmt.com</td><td>Futuro AM</td><td class="mono grn">Mar 2026</td><td><span class="badge g">OK</span></td><td class="mono grn">99.9%</td></tr>
+        <tr><td class="b">yankiai.app</td><td>YankiAI</td><td class="mono amb">Jul 2025</td><td><span class="badge g">OK</span></td><td class="mono amb">98.1%</td></tr>
+      </tbody></table></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Email Corporativo</div><div class="sh-l"></div></div>
+        <div class="status-row"><div class="status-ico r"></div><div class="status-nm">Cuentas activas ex-empleados</div><div class="status-val">7 cuentas</div><span class="status-badge"><span class="badge r">Critico</span></span></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">SPF/DKIM/DMARC configurado</div><div class="status-val">6/8 dominios</div><span class="status-badge"><span class="badge a">Parcial</span></span></div>
+        <div class="status-row"><div class="status-ico a"></div><div class="status-nm">Cuota de almacenamiento</div><div class="status-val">72% usada</div><span class="status-badge"><span class="badge a">Atencion</span></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('COM-1')"><div class="fi-n">Co1</div><div class="fi-b"><div class="fi-t">7 cuentas de email de ex-empleados activas</div><div class="fi-d">Riesgo de acceso a informacion confidencial y suplantacion de identidad corporativa.</div><div class="fi-a">Email - Seguridad</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">Co2</div><div class="fi-b"><div class="fi-t">4 redes sociales sin acceso centralizado</div><div class="fi-d">Passwords en poder de empleados individuales, no del corporativo.</div><div class="fi-a">RRSS - Control</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">Co3</div><div class="fi-b"><div class="fi-t">Tiempo de respuesta al cliente: 4.2h</div><div class="fi-d">Meta del grupo es menos de 2h. Canales mas lentos: CRM directo y email.</div><div class="fi-a">Atencion - SLA</div></div><span class="badge a">Urgente</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ASEGURAMIENTO FISCAL -->
+<div class="screen" id="screen-fiscal">
+  <div class="ph"><div><div class="ph-t">Aseguramiento <em>Fiscal</em></div><div class="ph-s">e.firma - Opiniones de cumplimiento - Buzon tributario - CFDI - Declaraciones</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('fiscal')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card click" onclick="drill('FIS-1')"><div class="c-lbl">e.firma por Vencer</div><div class="c-val r">2</div><div class="c-sub">Proximos 60 dias</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('FIS-2')"><div class="c-lbl">Opinion Cumplimiento</div><div class="c-val a">4/6</div><div class="c-sub">2 empresas negativas</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('FIS-3')"><div class="c-lbl">Buzon Tributario</div><div class="c-val r">8 msg</div><div class="c-sub">Sin atender</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Declaraciones al Corriente</div><div class="c-val a">83%</div><div class="c-sub">1 empresa con atraso</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Estado por Empresa</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Empresa</th><th>e.firma</th><th>Op. Cumpl.</th><th>Buzon</th><th>ISR/IVA</th><th>IMSS</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Zirdok Holdings</td><td><span class="badge g">OK</span></td><td><span class="badge g">Positiva</span></td><td><span class="badge g">0 pend.</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Batia (Mexico)</td><td><span class="badge a">60d</span></td><td><span class="badge g">Positiva</span></td><td><span class="badge a">2 pend.</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Servicia</td><td><span class="badge r">VENCE 30d</span></td><td><span class="badge r">Negativa</span></td><td><span class="badge r">4 pend.</span></td><td><span class="badge a">Atraso</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Ariah</td><td><span class="badge g">OK</span></td><td><span class="badge g">Positiva</span></td><td><span class="badge a">2 pend.</span></td><td><span class="badge g">OK</span></td><td><span class="badge a">Rev.</span></td></tr>
+        <tr><td class="b">Sumco</td><td><span class="badge r">VENCE 45d</span></td><td><span class="badge r">Negativa</span></td><td><span class="badge g">0 pend.</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">OK</span></td></tr>
+        <tr><td class="b">Futuro AM</td><td><span class="badge g">OK</span></td><td><span class="badge g">Positiva</span></td><td><span class="badge g">0 pend.</span></td><td><span class="badge g">OK</span></td><td>N/A</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos Fiscales</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('FIS-3')"><div class="fi-n">F1</div><div class="fi-b"><div class="fi-t">8 mensajes en buzon tributario sin atender</div><div class="fi-d">Servicia (4), Batia (2), Ariah (2). Pueden ser requerimientos activos del SAT.</div><div class="fi-a">Fiscal - Buzon</div></div><span class="badge r">Critico</span></div>
+      <div class="fi click" onclick="drill('FIS-1')"><div class="fi-n">F2</div><div class="fi-b"><div class="fi-t">Servicia: e.firma vence en 30 dias</div><div class="fi-d">Sin e.firma vigente no se pueden presentar declaraciones ni firmar contratos ante SAT.</div><div class="fi-a">Fiscal - e.firma</div></div><span class="badge r">Critico</span></div>
+      <div class="fi click" onclick="drill('FIS-2')"><div class="fi-n">F3</div><div class="fi-b"><div class="fi-t">2 empresas con opinion negativa</div><div class="fi-d">Servicia y Sumco. Bloquea participacion en licitaciones y contratos con gobierno.</div><div class="fi-a">Fiscal - Cumplimiento</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">F4</div><div class="fi-b"><div class="fi-t">Materialidad CFDI - diferencias $320K en 3 empresas</div><div class="fi-d">Diferencia entre CFDI emitidos y declarados. Ventana regularizacion: 8 dias.</div><div class="fi-a">Fiscal - SAT</div></div><span class="badge r">Critico</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL Y CONTRATOS -->
+<div class="screen" id="screen-legal">
+  <div class="ph"><div><div class="ph-t">Legal y <em>Contratos</em></div><div class="ph-s">Contratos de servicios - NDA - Proveedores - Poderes - Litigios - IMPI - LFPD</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('legal')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card click" onclick="drill('LEG-1')"><div class="c-lbl">Clientes sin Contrato</div><div class="c-val r">3</div><div class="c-sub">Con factura activa sin respaldo</div><div class="zh">zoom</div></div>
+    <div class="card click" onclick="drill('LEG-2')"><div class="c-lbl">Personal sin NDA</div><div class="c-val r">12</div><div class="c-sub">Directivos y operativos</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Contratos por Vencer</div><div class="c-val a">8</div><div class="c-sub">Proximos 60 dias</div></div>
+    <div class="card"><div class="c-lbl">Litigios Activos</div><div class="c-val a">2</div><div class="c-sub">Exposicion: $280K</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">NDA y Contratos por Empresa</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Empresa</th><th>Total Personal</th><th>Con NDA</th><th>Con Contrato</th><th>Vencidos</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Batia USA</td><td class="mono">34</td><td class="mono grn">34</td><td class="mono grn">34</td><td class="mono">0</td></tr>
+        <tr><td class="b">Servicia</td><td class="mono">18</td><td class="mono amb">14</td><td class="mono amb">15</td><td class="mono red">3</td></tr>
+        <tr><td class="b">Ariah</td><td class="mono">12</td><td class="mono amb">10</td><td class="mono">12</td><td class="mono">0</td></tr>
+        <tr><td class="b">Futuro AM</td><td class="mono">4</td><td class="mono grn">4</td><td class="mono grn">4</td><td class="mono">0</td></tr>
+        <tr><td class="b">Zirdok Hold.</td><td class="mono">8</td><td class="mono red">5</td><td class="mono amb">6</td><td class="mono red">2</td></tr>
+        <tr><td class="b">Sumco</td><td class="mono">11</td><td class="mono red">8</td><td class="mono">11</td><td class="mono">0</td></tr>
+      </tbody></table></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Otros Elementos Legales</div><div class="sh-l"></div></div>
+        <div class="status-row"><div class="status-ico a"></div><div class="status-nm">Poderes notariales vigentes</div><div class="status-val">3 activos</div><span class="status-badge"><span class="badge a">Revisar alcance</span></span></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">Marcas IMPI registradas</div><div class="status-val">4 marcas</div><span class="status-badge"><span class="badge g">Vigentes</span></span></div>
+        <div class="status-row"><div class="status-ico a"></div><div class="status-nm">Actas constitutivas actualizadas</div><div class="status-val">4/6 empresas</div><span class="status-badge"><span class="badge a">Parcial</span></span></div>
+        <div class="status-row"><div class="status-ico r"></div><div class="status-nm">Avisos de privacidad LFPD</div><div class="status-val">3 empresas</div><span class="status-badge"><span class="badge r">Sin aviso</span></span></div>
+        <div class="status-row"><div class="status-ico g"></div><div class="status-nm">IMSS / Infonavit al corriente</div><div class="status-val">5/6 empresas</div><span class="status-badge"><span class="badge a">1 pendiente</span></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos Legales</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('LEG-1')"><div class="fi-n">L1</div><div class="fi-b"><div class="fi-t">3 clientes con factura activa sin contrato</div><div class="fi-d">Batia USA (2) y Ariah (1). Sin contrato, no hay respaldo legal ante disputa.</div><div class="fi-a">Legal - Contratos cliente</div></div><span class="badge r">Critico</span></div>
+      <div class="fi click" onclick="drill('LEG-2')"><div class="fi-n">L2</div><div class="fi-b"><div class="fi-t">12 empleados sin NDA firmado</div><div class="fi-d">Incluye 3 directivos. Riesgo de fuga de informacion sin consecuencias legales.</div><div class="fi-a">Legal - Confidencialidad</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">L3</div><div class="fi-b"><div class="fi-t">Actas constitutivas desactualizadas - 2 empresas</div><div class="fi-d">Servicia y Zirdok Holdings con cambios en socios sin actualizar en acta.</div><div class="fi-a">Legal - Gobierno</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">L4</div><div class="fi-b"><div class="fi-t">Litigio activo #1 - Exposicion $220K</div><div class="fi-d">Ex-proveedor Batia. Roberto Vargas lleva el caso. Audiencia: 15 Jul.</div><div class="fi-a">Legal - Litigios</div></div><span class="badge a">Urgente</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CIBERSEGURIDAD -->
+<div class="screen" id="screen-ciberseg">
+  <div class="ph"><div><div class="ph-t"><em>Ciberseguridad</em></div><div class="ph-s">Accesos - Vulnerabilidades - Backups - LFPD - Incidentes</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('ciberseg')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card click" onclick="drill('CIB-1')"><div class="c-lbl">Accesos No Revocados</div><div class="c-val r">14</div><div class="c-sub">Ex-empleados con acceso</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">2FA Activado</div><div class="c-val a">68%</div><div class="c-sub">En sistemas criticos</div></div>
+    <div class="card"><div class="c-lbl">Vulnerabilidades Pend.</div><div class="c-val a">7</div><div class="c-sub">Sin parche aplicado</div></div>
+    <div class="card"><div class="c-lbl">Incidentes Q2</div><div class="c-val gold">3</div><div class="c-sub">Resueltos. Sin fuga.</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Mapa de Seguridad por Sistema</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Sistema</th><th>2FA</th><th>Parches</th><th>Accesos rev.</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td class="b">SINGA Fiscal</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">OK</span></td><td class="mono grn">92</td></tr>
+        <tr><td class="b">Ariah Platform</td><td><span class="badge g">Si</span></td><td><span class="badge a">2 pend.</span></td><td><span class="badge a">Parcial</span></td><td class="mono amb">74</td></tr>
+        <tr><td class="b">CRM Comercial</td><td><span class="badge r">No</span></td><td><span class="badge a">3 pend.</span></td><td><span class="badge r">Sin revisar</span></td><td class="mono red">48</td></tr>
+        <tr><td class="b">Email Corporativo</td><td><span class="badge a">Parcial</span></td><td><span class="badge g">OK</span></td><td><span class="badge r">7 activos</span></td><td class="mono red">55</td></tr>
+        <tr><td class="b">Mercury / Banca</td><td><span class="badge g">Si</span></td><td><span class="badge g">OK</span></td><td><span class="badge g">OK</span></td><td class="mono grn">95</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos de Ciberseguridad</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('CIB-1')"><div class="fi-n">C1</div><div class="fi-b"><div class="fi-t">14 accesos activos de ex-empleados</div><div class="fi-d">Incluye 2 con permisos de administrador. Revocar inmediatamente y auditar actividad.</div><div class="fi-a">Seguridad - Accesos criticos</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">C2</div><div class="fi-b"><div class="fi-t">CRM sin 2FA - Score 48/100</div><div class="fi-d">Sistema con datos de clientes y pipeline sin autenticacion de dos factores.</div><div class="fi-a">Seguridad - CRM</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">C3</div><div class="fi-b"><div class="fi-t">Prueba de restauracion: 4 meses sin realizar</div><div class="fi-d">No se ha verificado que los backups sean recuperables. Riesgo ante incidente.</div><div class="fi-a">Seguridad - Continuidad</div></div><span class="badge a">Urgente</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SWAT RIESGOS -->
+<div class="screen" id="screen-swat">
+  <div class="ph"><div><div class="ph-t">SWAT / <em>Riesgos</em></div><div class="ph-s">Analisis FODA - Plan de respuesta inmediata - Alertas activas</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('swat')">&#9881; Conceptos</button><button class="btn btn-g btn-sm">Activar Plan</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Alertas Criticas</div><div class="c-val r">6</div><div class="c-sub">Accion inmediata</div></div>
+    <div class="card"><div class="c-lbl">En Atencion</div><div class="c-val a">9</div></div>
+    <div class="card"><div class="c-lbl">Resueltas Q2</div><div class="c-val g">11</div></div>
+    <div class="card"><div class="c-lbl">Tiempo Resp. Prom.</div><div class="c-val a">3.4d</div><div class="c-sub">Meta: menos de 2 dias</div></div>
+  </div>
+  <div class="g21">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Plan de Respuesta Inmediata</div><div class="sh-l"></div><div class="sh-c">6 criticos</div></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Situacion</th><th>Owner</th><th>Plazo</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">SW-01</td><td class="b">Cuentas bancarias no registradas</td><td>I. Espino</td><td class="mono red">Inmediato</td><td><span class="badge r">Sin iniciar</span></td></tr>
+        <tr><td class="mono">SW-02</td><td class="b">e.firma Servicia vence 30d</td><td>R. Vargas</td><td class="mono red">Jun 30</td><td><span class="badge r">Sin iniciar</span></td></tr>
+        <tr><td class="mono">SW-03</td><td class="b">14 accesos ex-empleados activos</td><td>TI / Ariah</td><td class="mono red">Hoy</td><td><span class="badge r">Sin iniciar</span></td></tr>
+        <tr><td class="mono">SW-04</td><td class="b">Buzon tributario 8 mensajes</td><td>I. Espino</td><td class="mono red">Jun 30</td><td><span class="badge a">En proceso</span></td></tr>
+        <tr><td class="mono">SW-05</td><td class="b">Cartera vencida +90d</td><td>D. Sacal</td><td class="mono">Jul 15</td><td><span class="badge a">En proceso</span></td></tr>
+        <tr><td class="mono">SW-06</td><td class="b">12 empleados sin NDA</td><td>HR / Legal</td><td class="mono">Jul 10</td><td><span class="badge r">Sin iniciar</span></td></tr>
+        <tr><td class="mono">SW-07</td><td class="b">SLA Servicia 84%</td><td>E. Taboada</td><td class="mono">Jul 1</td><td><span class="badge a">En proceso</span></td></tr>
+        <tr><td class="mono">SW-08</td><td class="b">Materialidad fiscal SAT</td><td>I. Espino</td><td class="mono">Jun 30</td><td><span class="badge a">En proceso</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Tiempo de Respuesta Historico</div><div class="sh-l"></div></div>
+      <div class="period-row"><button class="pb act" onclick="sp(this,'swat-ch','6m')">6M</button><button class="pb" onclick="sp(this,'swat-ch','12m')">12M</button></div>
+      <svg id="swat-ch" class="ch" height="90" viewBox="0 0 400 90"></svg>
+      <div class="hc"><div class="hci"><div class="hcd" style="background:var(--amber)"></div>Dias prom.</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Meta 2d</div></div>
+      <div style="margin-top:14px">
+        <div class="sh"><div class="sh-t">Matriz FODA</div><div class="sh-l"></div></div>
+        <div class="swot-grid">
+          <div class="sq s"><div class="sq-lbl">Fortalezas</div>
+            <div class="sq-i">Holding con CEOs independientes y sistemas compartidos</div>
+            <div class="sq-i">Presencia MX-USA con acceso a capital cross-border</div>
+            <div class="sq-i">Liderazgo en IA aplicada (Ariah, YankiAI, Servicia)</div>
+          </div>
+          <div class="sq w"><div class="sq-lbl">Debilidades</div>
+            <div class="sq-i">Cobranza 45d - Cuentas no registradas - Nomina con diferencias</div>
+            <div class="sq-i">12 empleados sin NDA - 16 activos sin entidad juridica</div>
+            <div class="sq-i">Sistemas con adopcion baja (CRM 38%, Supervision 54%)</div>
+          </div>
+          <div class="sq o"><div class="sq-lbl">Oportunidades</div>
+            <div class="sq-i">Automatizacion fiscal y legal como ventaja competitiva</div>
+            <div class="sq-i">Expansion YankiAI EUA - Futuro AM en inversion alternativa</div>
+          </div>
+          <div class="sq t"><div class="sq-lbl">Amenazas</div>
+            <div class="sq-i">Riesgo fiscal SAT - Opiniones negativas - e.firma vencida</div>
+            <div class="sq-i">Cuentas no registradas en tesoreria - riesgo regulatorio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PREDICCIONES -->
+<div class="screen" id="screen-predicciones">
+  <div class="ph"><div><div class="ph-t"><em>Predicciones</em> y Riesgos</div><div class="ph-s">Modelos de riesgo - Escenarios - Acciones preventivas</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('predicciones')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Riesgo Fiscal</div><div class="c-val r">Critico</div><div class="c-sub">78% probabilidad impugnacion</div></div>
+    <div class="card"><div class="c-lbl">Riesgo Liquidez</div><div class="c-val r">Alto</div><div class="c-sub">65% crisis Q3</div></div>
+    <div class="card"><div class="c-lbl">Riesgo Operativo</div><div class="c-val a">Medio</div></div>
+    <div class="card"><div class="c-lbl">Riesgo Legal</div><div class="c-val a">Medio</div><div class="c-sub">Exposicion $500K</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Mapa de Riesgos Consolidado</div><div class="sh-l"></div></div>
+      <div class="rr"><div class="rr-bar cr"></div><div class="rr-info"><div class="rr-n">Impugnacion SAT + cuentas no registradas</div><div class="rr-d">Riesgo fiscal + regulatorio combinado</div></div><div class="rr-p" style="color:var(--red)">78%</div><span class="badge r">Critico</span></div>
+      <div class="rr"><div class="rr-bar cr"></div><div class="rr-info"><div class="rr-n">Crisis de liquidez Q3</div><div class="rr-d">Cartera + gastos proyectados: caja -40%</div></div><div class="rr-p" style="color:var(--red)">65%</div><span class="badge r">Critico</span></div>
+      <div class="rr"><div class="rr-bar hi"></div><div class="rr-info"><div class="rr-n">Perdida cliente ancla Batia</div><div class="rr-d">2 contratos en renovacion agosto</div></div><div class="rr-p" style="color:var(--amber)">40%</div><span class="badge a">Alto</span></div>
+      <div class="rr"><div class="rr-bar hi"></div><div class="rr-info"><div class="rr-n">Fuga de informacion por accesos no revocados</div><div class="rr-d">14 ex-empleados con acceso activo</div></div><div class="rr-p" style="color:var(--amber)">38%</div><span class="badge a">Alto</span></div>
+      <div class="rr"><div class="rr-bar md"></div><div class="rr-info"><div class="rr-n">Litigio laboral / contractual</div><div class="rr-d">Exposicion estimada $500K</div></div><div class="rr-p" style="color:var(--gold)">25%</div><span class="badge gold">Medio</span></div>
+      <div class="rr"><div class="rr-bar lo"></div><div class="rr-info"><div class="rr-n">Rotacion de talento clave</div><div class="rr-d">2 ingenieros en zona de riesgo</div></div><div class="rr-p" style="color:var(--green)">20%</div><span class="badge b">Monitor</span></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Proyeccion Q3 - Escenarios</div><div class="sh-l"></div></div>
+      <svg id="pred-ch" class="ch" height="110" viewBox="0 0 400 110"></svg>
+      <div class="hc"><div class="hci"><div class="hcd" style="background:var(--green)"></div>Optimista</div><div class="hci"><div class="hcd" style="background:var(--gold)"></div>Base</div><div class="hci"><div class="hcd" style="background:var(--red)"></div>Pesimista</div></div>
+      <div style="margin-top:14px">
+        <div class="sh"><div class="sh-t">Acciones Preventivas Priorizadas</div><div class="sh-l"></div></div>
+        <div class="fi"><div class="fi-n">P1</div><div class="fi-b"><div class="fi-t">Regularizacion SAT + investigacion cuentas no registradas</div><div class="fi-d">Esta semana. Previene el riesgo mas alto del grupo.</div><div class="fi-a">Fiscal - Legal - Finanzas</div></div><span class="badge r">Esta semana</span></div>
+        <div class="fi"><div class="fi-n">P2</div><div class="fi-b"><div class="fi-t">Revocar 14 accesos ex-empleados hoy</div><div class="fi-d">Accion de 2 horas. Elimina riesgo de ciberseguridad inmediato.</div><div class="fi-a">TI - Seguridad</div></div><span class="badge r">Hoy</span></div>
+        <div class="fi"><div class="fi-n">P3</div><div class="fi-b"><div class="fi-t">Linea de credito puente $1M MXN para Q3</div><div class="fi-d">Cubre brecha de cobranza proyectada. Negociar esta semana.</div><div class="fi-a">Finanzas - Liquidez</div></div><span class="badge a">Semana 1</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GOBIERNO CORPORATIVO -->
+<div class="screen" id="screen-gobierno">
+  <div class="ph"><div><div class="ph-t">Gobierno <em>Corporativo</em></div><div class="ph-s">Conflictos de interes - Continuidad - Rentabilidad por cliente - Clima organizacional</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('gobierno')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card click" onclick="drill('GOB-1')"><div class="c-lbl">Conflictos de Interes</div><div class="c-val r">2</div><div class="c-sub">Detectados sin declarar</div><div class="zh">zoom</div></div>
+    <div class="card"><div class="c-lbl">Actas de Consejo</div><div class="c-val a">3/6</div><div class="c-sub">Empresas al corriente</div></div>
+    <div class="card"><div class="c-lbl">Clientes Rentables</div><div class="c-val a">74%</div><div class="c-sub">26% con margen negativo</div></div>
+    <div class="card"><div class="c-lbl">Clima Organizacional</div><div class="c-val gold">6.8</div><div class="c-sub">Escala 1-10</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Rentabilidad por Cliente</div><div class="sh-l"></div></div>
+      <div class="tw"><table><thead><tr><th>Cliente</th><th>Empresa</th><th>Ingreso</th><th>Costo</th><th>Margen</th><th>Accion</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Cliente A</td><td>Batia</td><td class="mono">$420K</td><td class="mono">$210K</td><td class="mono grn">50%</td><td><span class="badge g">Mantener</span></td></tr>
+        <tr><td class="b">Cliente B</td><td>Servicia</td><td class="mono">$280K</td><td class="mono">$196K</td><td class="mono grn">30%</td><td><span class="badge g">Mantener</span></td></tr>
+        <tr><td class="b">Cliente C</td><td>Batia</td><td class="mono">$180K</td><td class="mono">$162K</td><td class="mono amb">10%</td><td><span class="badge a">Revisar</span></td></tr>
+        <tr><td class="b">Cliente D</td><td>Servicia</td><td class="mono">$120K</td><td class="mono">$126K</td><td class="mono red">-5%</td><td><span class="badge r">Renegociar</span></td></tr>
+        <tr><td class="b">Cliente E</td><td>Ariah</td><td class="mono">$80K</td><td class="mono">$92K</td><td class="mono red">-15%</td><td><span class="badge r">Urgente</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Hallazgos de Gobierno</div><div class="sh-l"></div></div>
+      <div class="fi click" onclick="drill('GOB-1')"><div class="fi-n">G1</div><div class="fi-b"><div class="fi-t">2 conflictos de interes no declarados</div><div class="fi-d">Proveedor clave de Batia USA ($480K/anio) con participacion de empleado no declarada.</div><div class="fi-a">Gobierno - Etica</div></div><span class="badge r">Critico</span></div>
+      <div class="fi"><div class="fi-n">G2</div><div class="fi-b"><div class="fi-t">3 empresas sin actas de consejo actualizadas</div><div class="fi-d">Decisiones ejecutadas sin respaldo formal en acta. Riesgo legal y fiscal.</div><div class="fi-a">Gobierno - Actas</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">G3</div><div class="fi-b"><div class="fi-t">2 clientes con margen negativo</div><div class="fi-d">Cliente D: -5% - Cliente E: -15%. El grupo los esta subsidiando operativamente.</div><div class="fi-a">Gobierno - Rentabilidad</div></div><span class="badge a">Urgente</span></div>
+      <div class="fi"><div class="fi-n">G4</div><div class="fi-b"><div class="fi-t">Plan de continuidad no documentado</div><div class="fi-d">Sin protocolo si CEO clave sale de alguna empresa. Conocimiento concentrado.</div><div class="fi-a">Gobierno - Continuidad</div></div><span class="badge gold">Atencion</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMERCIAL -->
+<div class="screen" id="screen-comercial">
+  <div class="ph"><div><div class="ph-t">Inteligencia <em>Comercial</em></div><div class="ph-s">Ventas - Pipeline - Cierres - Prospeccion - Tasa de cierre</div></div>
+  <div class="ph-r"><button class="btn btn-o btn-sm" onclick="openEditor('comercial')">&#9881; Conceptos</button></div></div>
+  <div class="g4">
+    <div class="card"><div class="c-lbl">Pipeline Total</div><div class="c-val gold">$12.8M</div><div class="c-d"><span class="du">+34%</span><span class="df">vs Q1</span></div></div>
+    <div class="card"><div class="c-lbl">Cierres Q2</div><div class="c-val g">$2.4M</div><div class="c-sub">14 contratos firmados</div></div>
+    <div class="card"><div class="c-lbl">Tasa de Cierre</div><div class="c-val a">28%</div><div class="c-sub">Meta: 35%</div></div>
+    <div class="card"><div class="c-lbl">Prospectos sin Actividad</div><div class="c-val r">29</div><div class="c-sub">62% sin actividad 30d</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Embudo de Ventas</div><div class="sh-l"></div></div>
+      <div class="fn-row"><div class="fn-nm">Prospectados</div><div class="fn-tr"><div class="fn-fi" style="width:100%;background:var(--gold)"></div></div><div class="fn-v">142</div><div class="fn-p">100%</div></div>
+      <div class="fn-row"><div class="fn-nm">Contactados</div><div class="fn-tr"><div class="fn-fi" style="width:75%;background:var(--gold)"></div></div><div class="fn-v">106</div><div class="fn-p">75%</div></div>
+      <div class="fn-row"><div class="fn-nm">Calificados</div><div class="fn-tr"><div class="fn-fi" style="width:47%;background:var(--amber)"></div></div><div class="fn-v">67</div><div class="fn-p">47%</div></div>
+      <div class="fn-row"><div class="fn-nm">Propuesta</div><div class="fn-tr"><div class="fn-fi" style="width:33%;background:var(--amber)"></div></div><div class="fn-v">47</div><div class="fn-p">33%</div></div>
+      <div class="fn-row"><div class="fn-nm">Negociacion</div><div class="fn-tr"><div class="fn-fi" style="width:14%;background:var(--green)"></div></div><div class="fn-v">20</div><div class="fn-p">14%</div></div>
+      <div class="fn-row"><div class="fn-nm">Cerrados</div><div class="fn-tr"><div class="fn-fi" style="width:10%;background:var(--green)"></div></div><div class="fn-v">14</div><div class="fn-p">10%</div></div>
+      <div style="margin-top:12px">
+        <div class="sh"><div class="sh-t">Pipeline Comparativo</div><div class="sh-l"></div></div>
+        <div class="period-row"><button class="pb act" onclick="sp(this,'com-ch','3m')">3M</button><button class="pb" onclick="sp(this,'com-ch','6m')">6M</button></div>
+        <svg id="com-ch" class="ch" height="90" viewBox="0 0 400 90"></svg>
+        <div class="hc"><div class="hci"><div class="hcd" style="background:var(--gold)"></div>Pipeline</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Cierres</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Pipeline por Empresa</div><div class="sh-l"></div></div>
+      <table><thead><tr><th>Empresa</th><th>Pipeline</th><th>Cierres Q2</th><th>Tasa</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td class="b">Batia USA</td><td class="mono">$6.2M</td><td class="mono">$1.1M</td><td class="mono grn">18%</td><td><span class="badge g">Solido</span></td></tr>
+        <tr><td class="b">Servicia</td><td class="mono">$3.8M</td><td class="mono">$820K</td><td class="mono grn">22%</td><td><span class="badge g">Activo</span></td></tr>
+        <tr><td class="b">Ariah</td><td class="mono">$1.4M</td><td class="mono">$280K</td><td class="mono amb">20%</td><td><span class="badge a">Lento</span></td></tr>
+        <tr><td class="b">Futuro AM</td><td class="mono">$1.2M</td><td class="mono">$190K</td><td class="mono amb">16%</td><td><span class="badge a">Bajo</span></td></tr>
+        <tr><td class="b">YankiAI</td><td class="mono">$200K</td><td class="mono">--</td><td class="mono">--</td><td><span class="badge b">Pre-venta</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- DRILL OVERLAY -->
+<div id="drill-ov">
+  <div class="ph">
+    <div><div class="drill-back" onclick="closeDrill()">&#8592; Regresar al modulo</div>
+    <div class="ph-t" id="drl-title">--</div><div class="ph-s" id="drl-sub">--</div></div>
+    <div class="ph-r"><span class="badge" id="drl-badge">--</span></div>
+  </div>
+  <div class="g4" id="drl-kpis"></div>
+  <div class="g2">
+    <div class="card">
+      <div class="sh"><div class="sh-t">Evolucion Historica</div><div class="sh-l"></div></div>
+      <div class="period-row"><button class="pb act" onclick="sp(this,'drl-ch','3m')">3M</button><button class="pb" onclick="sp(this,'drl-ch','6m')">6M</button><button class="pb" onclick="sp(this,'drl-ch','12m')">12M</button></div>
+      <svg id="drl-ch" class="ch" height="110" viewBox="0 0 400 110"></svg>
+      <div class="hc" id="drl-legend"></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="sh-t">Proceso y Control</div><div class="sh-l"></div></div>
+      <div id="drl-content"></div>
+      <div style="margin-top:12px"><div class="sh"><div class="sh-t">Controles y Acciones</div><div class="sh-l"></div></div><div id="drl-actions"></div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- EDITOR MODAL -->
+<div class="modal-ov" id="edModal">
+  <div class="modal">
+    <div class="modal-h"><div class="modal-title">Editor de <em>Conceptos</em></div><div class="modal-x" onclick="closeEditor()">X</div></div>
+    <div class="modal-b">
+      <div class="mod-tabs" id="edTabs"></div>
+      <div id="edBody"></div>
+      <div class="add-row" style="margin-top:10px">
+        <input class="inp" id="newCName" placeholder="Nuevo concepto de auditoria" style="flex:1">
+        <select class="inp" id="newCCat" style="width:120px">
+          <option value="financiero">Financiero</option><option value="operativo">Operativo</option>
+          <option value="calidad">Calidad</option><option value="cumplimiento">Cumplimiento</option>
+          <option value="riesgo">Riesgo</option><option value="comercial">Comercial</option>
+          <option value="legal">Legal</option><option value="tecnologia">Tecnologia</option>
+        </select>
+        <select class="inp" id="newCW" style="width:80px">
+          <option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option>
+        </select>
+        <button class="btn btn-g" onclick="addC()">+ Agregar</button>
+      </div>
+    </div>
+    <div class="modal-f">
+      <div style="font-size:9px;color:var(--txt3);flex:1">Cambios aplicados en proximo corte de auditoria.</div>
+      <button class="btn btn-o btn-sm" onclick="closeEditor()">Cancelar</button>
+      <button class="btn btn-g btn-sm" onclick="saveC()">Guardar</button>
+    </div>
+  </div>
+</div>
+<script>
+const M3=["Abr","May","Jun"],M6=["Ene","Feb","Mar","Abr","May","Jun"],M12=["Jul","Ago","Sep","Oct","Nov","Dic","Ene","Feb","Mar","Abr","May","Jun"];
+const CD={
+  "exec-ch":{"6m":{s:[{d:[58,60,62,65,67,68],c:"var(--gold)"},{d:[55,57,59,62,64,65],c:"var(--green)"},{d:[60,61,63,65,66,67],c:"var(--blue)"},{d:[50,52,54,56,58,60],c:"var(--amber)"}],l:M6},"12m":{s:[{d:[48,50,52,54,56,58,60,62,65,65,67,68],c:"var(--gold)"},{d:[45,47,49,50,52,55,57,59,62,62,64,65],c:"var(--green)"}],l:M12}},
+  "fin-ch":{"3m":{s:[{d:[1.8,1.95,2.1],c:"var(--gold)"},{d:[0.82,0.88,0.94],c:"var(--green)"},{d:[0.21,0.25,0.28],c:"var(--blue)"},{d:[0.48,0.50,0.51],c:"var(--amber)"}],l:M3},"6m":{s:[{d:[1.5,1.6,1.7,1.8,1.95,2.1],c:"var(--gold)"},{d:[0.7,0.74,0.78,0.82,0.88,0.94],c:"var(--green)"}],l:M6},"12m":{s:[{d:[1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.85,1.8,1.95,2.1],c:"var(--gold)"}],l:M12}},
+  "cob-ch":{"6m":{s:[{d:[52,50,48,47,46,45],c:"var(--red)"},{d:[30,30,30,30,30,30],c:"var(--green)",dash:true}],l:M6},"12m":{s:[{d:[62,60,58,55,54,52,50,48,47,47,46,45],c:"var(--red)"}],l:M12}},
+  "nom-ch":{"3m":{s:[{d:[1.2,1.22,1.24],c:"var(--gold)"},{d:[1.08,1.1,1.12],c:"var(--blue)"}],l:M3},"6m":{s:[{d:[1.1,1.14,1.16,1.18,1.2,1.22],c:"var(--gold)"}],l:M6}},
+  "kpi-ch":{"3m":{s:[{d:[63,65,67],c:"var(--blue)"},{d:[86,87,88],c:"var(--gold)"},{d:[92,93,94],c:"var(--green)"}],l:M3},"6m":{s:[{d:[58,60,61,63,65,67],c:"var(--blue)"}],l:M6}},
+  "cal-ch":{"3m":{s:[{d:[44,46,48],c:"var(--red)"},{d:[34,36,38],c:"var(--green)"}],l:M3},"6m":{s:[{d:[38,40,42,44,46,48],c:"var(--red)"}],l:M6}},
+  "sis-ch":{"3m":{s:[{d:[50,54,58],c:"var(--gold)"}],l:M3},"6m":{s:[{d:[38,42,45,48,50,54],c:"var(--gold)"}],l:M6}},
+  "swat-ch":{"6m":{s:[{d:[5.2,4.8,4.5,4.2,3.8,3.4],c:"var(--amber)"},{d:[2,2,2,2,2,2],c:"var(--green)",dash:true}],l:M6}},
+  "pred-ch":{"default":{s:[{d:[4.2,4.8,5.5],c:"var(--green)"},{d:[4.2,4.5,4.7],c:"var(--gold)"},{d:[4.2,3.9,3.6],c:"var(--red)"}],l:["Q2","Q3","Q4"]}},
+  "com-ch":{"3m":{s:[{d:[9.5,11,12.8],c:"var(--gold)"},{d:[0.9,1.6,2.4],c:"var(--green)"}],l:M3},"6m":{s:[{d:[6,7.5,8,9.5,11,12.8],c:"var(--gold)"}],l:M6}},
+  "drl-ch":{"3m":{s:[{d:[70,74,78],c:"var(--gold)"},{d:[85,85,85],c:"var(--green)",dash:true}],l:M3},"6m":{s:[{d:[60,63,67,70,74,78],c:"var(--gold)"}],l:M6},"12m":{s:[{d:[50,52,55,57,60,63,67,70,72,70,74,78],c:"var(--gold)"}],l:M12}}
+};
+function drawSVG(id,period){
+  var cfg=CD[id];if(!cfg)return;
+  var dat=cfg[period]||cfg["default"]||cfg[Object.keys(cfg)[0]];
+  var el=document.getElementById(id);if(!el||!dat)return;
+  var vb=el.getAttribute("viewBox").split(" ");
+  var W=parseFloat(vb[2]),H=parseFloat(vb[3]);
+  var p={t:8,r:8,b:16,l:26};var cW=W-p.l-p.r,cH=H-p.t-p.b;
+  var all=dat.s.reduce(function(a,s){return a.concat(s.d);},[]);
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
+  var rng=mx-mn||1;mn-=rng*.08;mx+=rng*.08;
+  var n=dat.s[0].d.length;var lbs=dat.l||[];
+  var h="";
+  for(var i=0;i<=3;i++){
+    var y=p.t+cH-(i/3)*cH;var v=mn+(i/3)*(mx-mn);
+    h+='<line x1="'+p.l+'" y1="'+y+'" x2="'+(W-p.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>';
+    h+='<text x="'+(p.l-3)+'" y="'+(y+3)+'" text-anchor="end" font-size="7" fill="#4a5268" font-family="JetBrains Mono">'+(v>100?Math.round(v):v.toFixed(1))+'</text>';
+  }
+  var step=Math.max(1,Math.floor(n/6));
+  for(var j=0;j<n;j+=step){var x=p.l+(j/(n-1||1))*cW;h+='<text x="'+x+'" y="'+(H-2)+'" text-anchor="middle" font-size="7" fill="#4a5268" font-family="JetBrains Mono">'+(lbs[j]||"")+"</text>";}
+  dat.s.forEach(function(s){
+    var pts=s.d.map(function(v,i){var x=p.l+(i/(n-1||1))*cW;var y=p.t+cH-((v-mn)/(mx-mn))*cH;return x+","+y;}).join(" ");
+    var bY=p.t+cH;
+    if(!s.dash){h+='<polygon points="'+p.l+','+bY+' '+pts+' '+(p.l+cW)+','+bY+'" fill="'+s.c+'" opacity="0.07"/>';}
+    var dk=s.dash?'stroke-dasharray="4,3"':"";
+    h+='<polyline points="'+pts+'" fill="none" stroke="'+s.c+'" stroke-width="'+(s.dash?1:1.5)+'" '+dk+' opacity="'+(s.dash?.55:.95)+'"/>';
+    s.d.forEach(function(v,i){var x=p.l+(i/(n-1||1))*cW;var y=p.t+cH-((v-mn)/(mx-mn))*cH;h+='<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="'+s.c+'" opacity=".9"/>';});
+  });
+  el.innerHTML=h;
+}
+function sp(btn,id,p){btn.closest(".period-row").querySelectorAll(".pb").forEach(function(b){b.classList.remove("act");});btn.classList.add("act");drawSVG(id,p);}
+function initCharts(){Object.keys(CD).forEach(function(k){var cfg=CD[k];var fp=Object.keys(cfg)[0];drawSVG(k,fp);});}
+var curScreen="exec";
+function go(id){
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("act");s.style.display="none";});
+  document.querySelectorAll(".sb-item").forEach(function(i){i.classList.remove("act");});
+  var sc=document.getElementById("screen-"+id);if(sc){sc.classList.add("act");sc.style.display="block";}
+  var nb=document.getElementById("nav-"+id);if(nb)nb.classList.add("act");
+  document.getElementById("drill-ov").classList.remove("open");document.getElementById("drill-ov").style.display="none";
+  curScreen=id;setBc([{l:sLabel(id)}]);setTimeout(initCharts,80);
+}
+function sLabel(id){
+  var m={exec:"Resumen Ejecutivo",financiero:"Financiero",cobranza:"Cobranza",tesoreria:"Tesoreria",nomina:"Nomina",activos:"Activos",flotilla:"Flotilla",kpis:"KPIs",calidad:"Calidad",sistemas:"Sistemas",comunicaciones:"Comunicaciones",fiscal:"Fiscal",legal:"Legal",ciberseg:"Ciberseguridad",swat:"SWAT",predicciones:"Predicciones",gobierno:"Gobierno",comercial:"Comercial"};
+  return m[id]||id;
+}
+function setBc(items){document.getElementById("breadcrumb").innerHTML=items.map(function(it,i){return'<span class="bc-item '+(i===items.length-1?"act":"")+'" '+(it.fn?'onclick="'+it.fn+'"':"")+">"+it.l+"</span>"+(i<items.length-1?'<span class="bc-sep">&#8250;</span>':"");}).join("");}
+var drillDB={
+  "TES-1":{t:"Cuentas Bancarias No Registradas",sub:"Tesoreria - Control - Riesgo regulatorio",bc:{cls:"r",txt:"Critico"},kpis:[{l:"Cuentas no registradas",v:"2",cls:"r",s:"Detectadas en depositos"},{l:"Clientes cruzados",v:"3",cls:"r",s:"Depositos en cuentas ND"},{l:"Riesgo regulatorio",v:"Alto",cls:"r",s:"SAT + CNBV"},{l:"Dias sin registrar",v:"+90d",cls:"r",s:"Estimado"}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Metodologia de deteccion</div><div class=\'fi-d\'>Cruce de estados de cuenta con cuentas en tesoreria oficial. Se detectaron 2 cuentas en bancos no identificados recibiendo depositos de clientes activos.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Investigacion interna urgente esta semana</div><div class=\'fi-d\'>Identificar titularidad, origen, movimientos. Ismael Espino + Roberto Vargas.</div></div><span class=\'badge r\'>Inmediato</span></div>"},
+  "K-3m":{t:"Regla de 3 Meses - Empleados bajo KPI",sub:"KPIs - Desempeno - Politica de desvinculacion",bc:{cls:"r",txt:"4 empleados"},kpis:[{l:"Con 3+ meses bajo KPI",v:"4",cls:"r",s:"Politica: desvinculacion"},{l:"Sin plan correccion",v:"2",cls:"r",s:"A. Martinez - P. Sanchez"},{l:"Con plan activo",v:"2",cls:"a",s:"R. Dominguez - L. Fuentes"},{l:"Costo rotacion est.",v:"$180K",cls:"a",s:"Si desvinculan 4"}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Politica del grupo: 3 meses bajo KPI = desvinculacion</div><div class=\'fi-d\'>A. Martinez (Servicia, 5 meses) y P. Sanchez (Servicia, 3 meses) sin plan. Los demas tienen plan activo.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Iniciar proceso formal A. Martinez y P. Sanchez</div><div class=\'fi-d\'>HR debe iniciar proceso de desvinculacion. Plazo: 10 dias.</div></div><span class=\'badge r\'>Urgente</span></div>"},
+  "FIS-1":{t:"e.firma - Vencimiento Urgente",sub:"Fiscal - e.firma - Riesgo declaraciones",bc:{cls:"r",txt:"Critico"},kpis:[{l:"e.firma vence 30d",v:"Servicia",cls:"r",s:"Mas critica"},{l:"e.firma vence 45d",v:"Sumco",cls:"r",s:"Urgente"},{l:"Sin e.firma valida",v:"No puede",cls:"r",s:"Declarar ante SAT"},{l:"Tramite SAT",v:"15 dias",cls:"a",s:"Tiempo minimo"}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Impacto de e.firma vencida</div><div class=\'fi-d\'>Sin e.firma vigente no se pueden presentar declaraciones, firmar contratos ante SAT ni acceder al buzon tributario. Bloquea operacion fiscal completa.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Agendar cita SAT Servicia esta semana</div><div class=\'fi-d\'>Proceso dura 15 dias habiles. Iniciar hoy. Resp: Ismael Espino.</div></div><span class=\'badge r\'>Hoy</span></div>"},
+  "LEG-2":{t:"NDAs Faltantes - Personal",sub:"Legal - Confidencialidad - Riesgo informacion",bc:{cls:"r",txt:"12 empleados"},kpis:[{l:"Sin NDA firmado",v:"12",cls:"r",s:"Incluyendo directivos"},{l:"Directivos sin NDA",v:"3",cls:"r",s:"Acceso a info critica"},{l:"Empresas afectadas",v:"4",cls:"a",s:"Servicia, ZH, Ariah, Sumco"},{l:"Riesgo fuga info",v:"Alto",cls:"r",s:"Sin consecuencia legal"}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Exposicion actual</div><div class=\'fi-d\'>Sin NDA firmado, cualquier empleado puede llevar informacion confidencial, listados de clientes o codigo fuente sin consecuencias legales.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Firma NDAs directivos esta semana</div><div class=\'fi-d\'>Roberto Vargas prepara NDA estandar. Firma presencial o digital certificada.</div></div><span class=\'badge r\'>Esta semana</span></div>"},
+  "CIB-1":{t:"Accesos No Revocados - Ex-empleados",sub:"Ciberseguridad - Accesos - Riesgo informacion",bc:{cls:"r",txt:"Critico - Hoy"},kpis:[{l:"Accesos activos",v:"14",cls:"r",s:"Ex-empleados"},{l:"Con admin access",v:"2",cls:"r",s:"Maximo riesgo"},{l:"Dias promedio activo",v:"+60d",cls:"r",s:"Sin revocar"},{l:"Sistemas afectados",v:"5",cls:"r",s:"CRM, Email, Ariah..."}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Riesgo inmediato</div><div class=\'fi-d\'>2 ex-empleados con acceso de administrador. Pueden leer, modificar o exportar datos sin deteccion. Este es el riesgo mas urgente del dashboard.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Revocar 14 accesos HOY</div><div class=\'fi-d\'>TI: proceso toma 2 horas. Ejecutar hoy antes de las 6pm.</div></div><span class=\'badge r\'>HOY</span></div>"},
+  "GOB-1":{t:"Conflictos de Interes No Declarados",sub:"Gobierno - Etica - Transparencia",bc:{cls:"r",txt:"Critico"},kpis:[{l:"Conflictos detectados",v:"2",cls:"r",s:"Sin declarar"},{l:"Involucra directivos",v:"1",cls:"r",s:"Caso 1"},{l:"Monto proveedor",v:"$480K",cls:"a",s:"Contrato anual"},{l:"Politica declaracion",v:"No existe",cls:"r",s:"Falta implementar"}],content:"<div class=\'fi\'><div class=\'fi-n\'>01</div><div class=\'fi-b\'><div class=\'fi-t\'>Caso 1: Proveedor vinculado a empleado</div><div class=\'fi-d\'>Proveedor de limpieza Batia USA ($480K/anio) con participacion de familiar directo de empleado. No declarada en ningun proceso de seleccion.</div></div></div>",actions:"<div class=\'fi\'><div class=\'fi-n\'>C1</div><div class=\'fi-b\'><div class=\'fi-t\'>Implementar politica de declaracion de conflictos</div><div class=\'fi-d\'>Todos los empleados firman declaracion anual. Ismael Espino redacta politica.</div></div><span class=\'badge a\'>30 dias</span></div>"}
+};
+function drill(id){
+  var d=drillDB[id];
+  if(!d){drillGeneric(id);return;}
+  document.querySelectorAll(".screen").forEach(function(s){s.style.display="none";s.classList.remove("act");});
+  var ov=document.getElementById("drill-ov");ov.classList.add("open");ov.style.display="block";
+  document.getElementById("drl-title").innerHTML=d.t;document.getElementById("drl-sub").textContent=d.sub;
+  var b=document.getElementById("drl-badge");b.className="badge "+d.bc.cls;b.textContent=d.bc.txt;
+  document.getElementById("drl-kpis").innerHTML=d.kpis.map(function(k){return'<div class="card"><div class="c-lbl">'+k.l+'</div><div class="c-val '+k.cls+'">'+k.v+'</div><div class="c-sub">'+k.s+'</div></div>';}).join("");
+  document.getElementById("drl-content").innerHTML=d.content;document.getElementById("drl-actions").innerHTML=d.actions;
+  document.getElementById("drl-legend").innerHTML='<div class="hci"><div class="hcd" style="background:var(--gold)"></div>Indicador</div><div class="hci"><div class="hcd" style="background:var(--green)"></div>Meta</div>';
+  setBc([{l:sLabel(curScreen),fn:"go('"+curScreen+"')"},{l:id}]);setTimeout(function(){drawSVG("drl-ch","3m");},50);
+}
+function drillGeneric(id){
+  document.querySelectorAll(".screen").forEach(function(s){s.style.display="none";s.classList.remove("act");});
+  var ov=document.getElementById("drill-ov");ov.classList.add("open");ov.style.display="block";
+  document.getElementById("drl-title").textContent="Detalle: "+id;document.getElementById("drl-sub").textContent="Modulo: "+sLabel(curScreen);
+  var b=document.getElementById("drl-badge");b.className="badge a";b.textContent="En revision";
+  document.getElementById("drl-kpis").innerHTML='<div class="card"><div class="c-lbl">Indicador</div><div class="c-val gold">--</div></div><div class="card"><div class="c-lbl">Meta</div><div class="c-val">--</div></div><div class="card"><div class="c-lbl">Tendencia</div><div class="c-val">--</div></div><div class="card"><div class="c-lbl">Impacto</div><div class="c-val">--</div></div>';
+  document.getElementById("drl-content").innerHTML='<div class="fi"><div class="fi-b"><div class="fi-t">Analisis en construccion</div><div class="fi-d">Agrega datos reales para poblar el analisis.</div></div></div>';
+  document.getElementById("drl-actions").innerHTML="";
+  setBc([{l:sLabel(curScreen),fn:"go('"+curScreen+"')"},{l:id}]);setTimeout(function(){drawSVG("drl-ch","3m");},50);
+}
+function closeDrill(){
+  document.getElementById("drill-ov").classList.remove("open");document.getElementById("drill-ov").style.display="none";
+  var sc=document.getElementById("screen-"+curScreen);if(sc){sc.style.display="block";sc.classList.add("act");}
+  setBc([{l:sLabel(curScreen)}]);setTimeout(initCharts,50);
+}
+var CC={
+  exec:[{id:1,n:"Score de salud general",cat:"operativo",w:20,on:true},{id:2,n:"Hallazgos criticos",cat:"cumplimiento",w:20,on:true},{id:3,n:"Resumen financiero",cat:"financiero",w:15,on:true},{id:4,n:"Pipeline comercial",cat:"comercial",w:10,on:true},{id:5,n:"Riesgo fiscal global",cat:"riesgo",w:20,on:true},{id:6,n:"Salud por modulo",cat:"calidad",w:15,on:true}],
+  financiero:[{id:10,n:"Ingresos por empresa",cat:"financiero",w:20,on:true},{id:11,n:"EBITDA y margen",cat:"financiero",w:20,on:true},{id:12,n:"Gastos vs presupuesto",cat:"financiero",w:15,on:true},{id:13,n:"Facturacion no autorizada",cat:"cumplimiento",w:20,on:true},{id:14,n:"Gastos de presidencia",cat:"financiero",w:15,on:true},{id:15,n:"Rentabilidad por cliente",cat:"financiero",w:10,on:true}],
+  cobranza:[{id:20,n:"Antiguedad de cartera",cat:"financiero",w:25,on:true},{id:21,n:"Dias de cobranza",cat:"financiero",w:25,on:true},{id:22,n:"Clientes con retraso",cat:"financiero",w:25,on:true},{id:23,n:"Estrategia de recuperacion",cat:"operativo",w:25,on:true}],
+  tesoreria:[{id:30,n:"Inventario cuentas bancarias",cat:"financiero",w:25,on:true},{id:31,n:"Cuentas no registradas",cat:"cumplimiento",w:25,on:true},{id:32,n:"Transferencias sin soporte",cat:"cumplimiento",w:25,on:true},{id:33,n:"Caja chica y anticipos",cat:"financiero",w:25,on:true}],
+  nomina:[{id:40,n:"Nomina pagada vs contratada",cat:"financiero",w:25,on:true},{id:41,n:"Empleados cobrados vs contratados",cat:"financiero",w:25,on:true},{id:42,n:"Horas extra no autorizadas",cat:"cumplimiento",w:25,on:true},{id:43,n:"IMSS Infonavit",cat:"cumplimiento",w:25,on:true}],
+  activos:[{id:50,n:"Inventario activos fijos",cat:"operativo",w:15,on:true},{id:51,n:"Activos sin entidad juridica",cat:"cumplimiento",w:20,on:true},{id:52,n:"Materiales Sumco",cat:"operativo",w:15,on:true},{id:53,n:"Robots y maquinaria",cat:"operativo",w:15,on:true},{id:54,n:"Equipo TI",cat:"tecnologia",w:15,on:true},{id:55,n:"IP y marcas",cat:"legal",w:10,on:true},{id:56,n:"Depositos en garantia",cat:"financiero",w:10,on:true}],
+  flotilla:[{id:60,n:"Padron de vehiculos",cat:"operativo",w:25,on:true},{id:61,n:"Tenencias y verificaciones",cat:"cumplimiento",w:25,on:true},{id:62,n:"Seguros vigentes",cat:"riesgo",w:25,on:true},{id:63,n:"Bitacora de uso",cat:"operativo",w:25,on:true}],
+  kpis:[{id:70,n:"KPIs por empresa",cat:"calidad",w:20,on:true},{id:71,n:"Regla 3 meses bajo KPI",cat:"operativo",w:25,on:true},{id:72,n:"Claridad de rol y objetivos",cat:"operativo",w:20,on:true},{id:73,n:"Sistema supervision inteligente",cat:"tecnologia",w:20,on:true},{id:74,n:"NPS y satisfaccion",cat:"calidad",w:15,on:true}],
+  calidad:[{id:80,n:"Semaforo de calidad",cat:"calidad",w:25,on:true},{id:81,n:"Volumen y tipo de quejas",cat:"calidad",w:20,on:true},{id:82,n:"Tiempo en calificacion",cat:"calidad",w:20,on:true},{id:83,n:"Reincidencia de quejas",cat:"calidad",w:20,on:true},{id:84,n:"Deteccion por emails",cat:"calidad",w:15,on:true}],
+  sistemas:[{id:90,n:"Utilizacion Ariah",cat:"tecnologia",w:20,on:true},{id:91,n:"Utilizacion SINGA",cat:"tecnologia",w:20,on:true},{id:92,n:"Adopcion CRM",cat:"tecnologia",w:15,on:true},{id:93,n:"Accesos y permisos",cat:"tecnologia",w:25,on:true},{id:94,n:"Estado de backups",cat:"tecnologia",w:20,on:true}],
+  comunicaciones:[{id:100,n:"Dominios y SSL",cat:"tecnologia",w:20,on:true},{id:101,n:"Email corporativo",cat:"cumplimiento",w:25,on:true},{id:102,n:"Telefonia y WhatsApp",cat:"operativo",w:15,on:true},{id:103,n:"Redes sociales centralizado",cat:"cumplimiento",w:20,on:true},{id:104,n:"Tiempo respuesta cliente",cat:"calidad",w:20,on:true}],
+  fiscal:[{id:110,n:"e.firma vigencia",cat:"cumplimiento",w:25,on:true},{id:111,n:"Opiniones SAT",cat:"cumplimiento",w:25,on:true},{id:112,n:"Buzon tributario",cat:"cumplimiento",w:20,on:true},{id:113,n:"Materialidad CFDI",cat:"financiero",w:15,on:true},{id:114,n:"Declaraciones IMSS",cat:"cumplimiento",w:15,on:true}],
+  legal:[{id:120,n:"Contratos de servicios clientes",cat:"legal",w:25,on:true},{id:121,n:"NDAs personal",cat:"legal",w:25,on:true},{id:122,n:"Contratos proveedores",cat:"legal",w:15,on:true},{id:123,n:"Poderes notariales",cat:"legal",w:10,on:true},{id:124,n:"Litigios activos",cat:"legal",w:15,on:true},{id:125,n:"LFPD y privacidad",cat:"cumplimiento",w:10,on:true}],
+  ciberseg:[{id:130,n:"Accesos ex-empleados",cat:"tecnologia",w:30,on:true},{id:131,n:"2FA sistemas criticos",cat:"tecnologia",w:25,on:true},{id:132,n:"Vulnerabilidades",cat:"tecnologia",w:25,on:true},{id:133,n:"Incidentes seguridad",cat:"riesgo",w:20,on:true}],
+  swat:[{id:140,n:"Alertas activas",cat:"riesgo",w:25,on:true},{id:141,n:"Plan de respuesta",cat:"operativo",w:25,on:true},{id:142,n:"Tiempo de respuesta",cat:"operativo",w:25,on:true},{id:143,n:"Analisis FODA",cat:"riesgo",w:25,on:true}],
+  predicciones:[{id:150,n:"Riesgo fiscal",cat:"riesgo",w:25,on:true},{id:151,n:"Riesgo liquidez",cat:"riesgo",w:25,on:true},{id:152,n:"Riesgo operativo",cat:"riesgo",w:20,on:true},{id:153,n:"Escenarios Q3",cat:"financiero",w:15,on:true},{id:154,n:"Acciones preventivas",cat:"cumplimiento",w:15,on:true}],
+  gobierno:[{id:160,n:"Conflictos de interes",cat:"cumplimiento",w:25,on:true},{id:161,n:"Actas de consejo",cat:"legal",w:20,on:true},{id:162,n:"Rentabilidad por cliente",cat:"financiero",w:25,on:true},{id:163,n:"Continuidad de negocio",cat:"operativo",w:15,on:true},{id:164,n:"Clima organizacional",cat:"calidad",w:15,on:true}],
+  comercial:[{id:170,n:"Pipeline total",cat:"comercial",w:25,on:true},{id:171,n:"Embudo de ventas",cat:"comercial",w:25,on:true},{id:172,n:"Tasa de cierre",cat:"comercial",w:25,on:true},{id:173,n:"CRM y seguimiento",cat:"comercial",w:25,on:true}]
+};
+var CCcat={financiero:"var(--gold)",operativo:"var(--blue)",calidad:"var(--green)",cumplimiento:"var(--amber)",riesgo:"var(--red)",comercial:"var(--purple)",legal:"var(--teal)",tecnologia:"var(--blue)"};
+var edMod="exec",nxId=200;
+function openEditor(m){edMod=m||"exec";renderEdTabs();renderEdBody();document.getElementById("edModal").classList.add("open");}
+function closeEditor(){document.getElementById("edModal").classList.remove("open");}
+function saveC(){closeEditor();toast("Conceptos guardados");}
+var modNm={exec:"Ejecutivo",financiero:"Financiero",cobranza:"Cobranza",tesoreria:"Tesoreria",nomina:"Nomina",activos:"Activos",flotilla:"Flotilla",kpis:"KPIs",calidad:"Calidad",sistemas:"Sistemas",comunicaciones:"Comun.",fiscal:"Fiscal",legal:"Legal",ciberseg:"Ciberseg.",swat:"SWAT",predicciones:"Predict.",gobierno:"Gobierno",comercial:"Comercial"};
+function renderEdTabs(){document.getElementById("edTabs").innerHTML=Object.keys(CC).map(function(m){var cls=m===edMod?"act":"";return"<div class=\"mt "+cls+"\" onclick=\"edSwitch('"+m+"')\">"+(modNm[m]||m)+"</div>";}).join("");}
+function edSwitch(m){edMod=m;renderEdTabs();renderEdBody();}
+function renderEdBody(){
+  var list=CC[edMod]||[];var on=list.filter(function(c){return c.on;}).length;var tw=list.filter(function(c){return c.on;}).reduce(function(s,c){return s+c.w;},0);
+  document.getElementById("edBody").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:9px;color:var(--txt3)">'+on+'/'+list.length+' activos - Peso: <span style="color:'+(tw===100?"var(--green)":"var(--amber)")+'"><strong>'+tw+'%</strong></span></div><button class="btn btn-o btn-sm" onclick="resetMod()">Restaurar</button></div>'+list.map(function(c){return'<div class="cl-item '+(c.on?"":"off")+'" id="ci-'+c.id+'"><div class="tog '+(c.on?"on":"")+'" onclick="togC('+c.id+')"></div><div class="cl-name">'+c.n+'</div><div class="cl-cat" style="background:'+((CCcat[c.cat]||"var(--blue)")+"22")+';color:'+(CCcat[c.cat]||"var(--blue)")+'">'+c.cat+'</div><div class="cl-w">'+c.w+'%</div><div class="cl-del" onclick="delC('+c.id+')">X</div></div>';}).join("");
+}
+function togC(id){var c=CC[edMod].find(function(x){return x.id===id;});if(c)c.on=!c.on;renderEdBody();}
+function delC(id){CC[edMod]=CC[edMod].filter(function(c){return c.id!==id;});renderEdBody();}
+function addC(){
+  var n=document.getElementById("newCName").value.trim();var cat=document.getElementById("newCCat").value;var w=parseInt(document.getElementById("newCW").value);
+  if(!n)return;CC[edMod].push({id:nxId++,n:n,cat:cat,w:w,on:true});document.getElementById("newCName").value="";renderEdBody();
+}
+var origCC=JSON.parse(JSON.stringify(CC));
+function resetMod(){CC[edMod]=JSON.parse(JSON.stringify(origCC[edMod]||[]));renderEdBody();}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.textContent="+ "+msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2500);}
+function renderExecFindings(){
+  var items=[
+    {id:"TES-1",n:"01",t:"2 cuentas bancarias no registradas en tesoreria",d:"Detectadas en depositos de clientes sin registro oficial.",a:"Tesoreria - Bancos",sev:"r",scr:"tesoreria"},
+    {id:"CIB-1",n:"02",t:"14 accesos activos de ex-empleados - revocar hoy",d:"2 con permisos de administrador. Riesgo de fuga inmediato.",a:"Ciberseguridad - Accesos",sev:"r",scr:"ciberseg"},
+    {id:"FIS-1",n:"03",t:"e.firma Servicia vence en 30 dias",d:"Sin e.firma no puede declarar ante SAT.",a:"Fiscal - e.firma",sev:"r",scr:"fiscal"},
+    {id:"GOB-1",n:"04",t:"Cobranza promedio: 45 dias (meta 30d)",d:"Cartera vencida $968K. 8 clientes en mora critica.",a:"Financiero - Cobranza",sev:"r",scr:"cobranza"},
+    {id:"LEG-2",n:"05",t:"12 empleados sin NDA - incluye 3 directivos",d:"Sin consecuencias legales ante fuga de informacion.",a:"Legal - Contratos",sev:"r",scr:"legal"},
+    {id:"K-3m",n:"06",t:"4 empleados bajo KPI por 3+ meses consecutivos",d:"2 sin plan de correccion. Politica: proceso de desvinculacion.",a:"KPIs - Desempeno",sev:"r",scr:"kpis"},
+    {id:"GOB-1",n:"07",t:"2 conflictos de interes no declarados",d:"Proveedor $480K/anio con vinculo a empleado no declarado.",a:"Gobierno - Etica",sev:"r",scr:"gobierno"}
+  ];
+  document.getElementById("exec-findings").innerHTML=items.map(function(i){return"<div class=\"fi click\" onclick=\"go(\'"+i.scr+"\');setTimeout(function(){drill(\'"+i.id+"\');},100)\"><div class=\"fi-n\">"+i.n+"</div><div class=\"fi-b\"><div class=\"fi-t\">"+i.t+"</div><div class=\"fi-d\">"+i.d+"</div><div class=\"fi-a\">"+i.a+"</div></div><span class=\"badge "+i.sev+"\">"+(i.sev==="r"?"Critico":"Urgente")+"</span></div>";}).join("");
+}
+function renderMHGrid(){
+  var modules=[
+    {n:"Financiero",v:61,c:"r",scr:"financiero"},{n:"Cobranza",v:58,c:"r",scr:"cobranza"},{n:"Tesoreria",v:52,c:"r",scr:"tesoreria"},{n:"Nomina",v:70,c:"a",scr:"nomina"},
+    {n:"Activos",v:68,c:"a",scr:"activos"},{n:"Flotilla",v:65,c:"a",scr:"flotilla"},{n:"KPIs",v:72,c:"a",scr:"kpis"},{n:"Calidad",v:64,c:"a",scr:"calidad"},
+    {n:"Sistemas",v:71,c:"a",scr:"sistemas"},{n:"Comun.",v:74,c:"a",scr:"comunicaciones"},{n:"Fiscal",v:55,c:"r",scr:"fiscal"},{n:"Legal",v:60,c:"r",scr:"legal"},
+    {n:"Ciberseg.",v:65,c:"a",scr:"ciberseg"},{n:"SWAT",v:58,c:"r",scr:"swat"},{n:"Comercial",v:80,c:"g",scr:"comercial"},{n:"Gobierno",v:69,c:"a",scr:"gobierno"}
+  ];
+  var cc={r:"var(--red)",a:"var(--amber)",g:"var(--green)",b:"var(--blue)"};
+  document.getElementById("mh-grid").innerHTML=modules.map(function(m){return"<div class=\"mh-item\" onclick=\"go(\'"+m.scr+"\')\"><div class=\"mh-name\">"+m.n+"</div><div class=\"mh-score\" style=\"color:"+cc[m.c]+"\">" +m.v+"</div><div class=\"mh-bar\"><div class=\"mh-fill\" style=\"width:"+m.v+"%;background:"+cc[m.c]+"\"></div></div></div>";}).join("");
+}
+function renderFinGastos(){
+  var el=document.getElementById("fin-gastos");if(!el)return;
+  var g=[{n:"Nomina",v:82,c:"gold"},{n:"Tecnologia",v:100,c:"r",ov:true},{n:"Operaciones",v:68,c:"g"},{n:"Legal/Fiscal",v:55,c:"g"},{n:"Marketing",v:94,c:"a"},{n:"Presidencia",v:78,c:"gold"}];
+  el.innerHTML=g.map(function(x){return'<div class="pr"><div class="pr-l">'+x.n+'</div><div class="pr-t"><div class="pr-f '+x.c+'" style="width:'+Math.min(x.v,100)+'%"></div></div><div class="pr-v" style="'+(x.ov?"color:var(--red)":"")+'">'+(x.ov?"+12%":x.v+"%")+'</div></div>';}).join("");
+}
+function renderConcBody(){
+  var el=document.getElementById("conc-body");if(!el)return;
+  var rows=[{l:"Nomina pagada (MXN)",a:1240000,r:1192000},{l:"Empleados contratados",a:87,r:87},{l:"Empleados cobrados a clientes",a:82,r:85},{l:"Gastos de operacion",a:3100000,r:3100000},{l:"Gastos de presidencia",a:480000,r:440000},{l:"Servicios cloud TI",a:320000,r:284000}];
+  el.innerHTML=rows.map(function(r,i){
+    var diff=r.a-r.r;var cls=diff===0?"ok":diff>0?"bad":"warn";
+    var fmt=function(n){return n>1000?"$"+Math.round(n/1000)+"K":n;};
+    return'<tr><td class="b">'+r.l+'</td><td><input class="conc-input" value="'+fmt(r.a)+'" onchange="calcConc(this,'+i+')"></td><td><input class="conc-input" value="'+fmt(r.r)+'" onchange="calcConc(this,'+i+')"></td><td class="conc-diff '+cls+'" id="cd-'+i+'">'+(diff===0?"OK":diff>0?"+ "+fmt(Math.abs(diff)):"- "+fmt(Math.abs(diff)))+'</td></tr>';
+  }).join("");
+}
+function calcConc(inp,idx){
+  var row=inp.closest("tr");var inputs=row.querySelectorAll(".conc-input");
+  var a=parseFloat(inputs[0].value.replace(/[$K,]/g,""))*(inputs[0].value.indexOf("K")>-1?1000:1);
+  var b=parseFloat(inputs[1].value.replace(/[$K,]/g,""))*(inputs[1].value.indexOf("K")>-1?1000:1);
+  var diff=a-b;var el=document.getElementById("cd-"+idx);
+  if(isNaN(diff)){el.textContent="--";el.className="conc-diff df";return;}
+  el.className="conc-diff "+(diff===0?"ok":diff>0?"bad":"warn");
+  el.textContent=diff===0?"OK":diff>0?"+ "+Math.round(diff):"- "+Math.round(Math.abs(diff));
+}
+function updateClock(){document.getElementById("clk").textContent=new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+setInterval(updateClock,1000);updateClock();
+var ds=new Date().toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
+document.getElementById("sbDate").textContent=ds;document.getElementById("execDate").textContent=ds;
+renderExecFindings();renderMHGrid();
+setTimeout(function(){renderFinGastos();renderConcBody();},100);
+setTimeout(initCharts,200);
+document.querySelectorAll(".screen").forEach(function(s){s.style.display="none";s.classList.remove("act");});
+document.getElementById("screen-exec").style.display="block";document.getElementById("screen-exec").classList.add("act");
+document.getElementById("nav-exec").classList.add("act");
+</script>
+</body>
+</html>
